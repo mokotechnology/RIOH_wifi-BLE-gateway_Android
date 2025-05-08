@@ -38,6 +38,7 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
+
 public class FilterBXPTagActivity extends BaseActivity<ActivityFilterBxpTagMk03ye060Binding> {
     private MokoDevice mMokoDevice;
     private MQTTConfig appMqttConfig;
@@ -109,8 +110,7 @@ public class FilterBXPTagActivity extends BaseActivity<ActivityFilterBxpTagMk03y
                     index++;
                 }
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_TAG) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_TAG) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

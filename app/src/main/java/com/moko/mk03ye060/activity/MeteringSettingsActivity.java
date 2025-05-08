@@ -227,8 +227,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
             mBind.cbDetectionNotify.setChecked(enable == 1);
             getPowerReportInterval();
             getEnergyReportInterval();
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_POWER_REPORT_INTERVAL || msg_id == MQTTConstants.READ_MSG_ID_ENERGY_REPORT_INTERVAL) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_POWER_REPORT_INTERVAL || msg_id == MQTTConstants.READ_MSG_ID_ENERGY_REPORT_INTERVAL) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -244,9 +243,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
                 mBind.etEnergyInterval.setText(String.valueOf(interval));
                 mBind.etEnergyInterval.setSelection(mBind.etEnergyInterval.getText().length());
             }
-        }
-
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_POWER_METERING_ENABLE) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_POWER_METERING_ENABLE) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -265,8 +262,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
                     mHandler.removeMessages(0);
                 }
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_LOAD_CHANGE_ENABLE) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_LOAD_CHANGE_ENABLE) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -278,8 +274,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
                 dismissLoadingProgressDialog();
                 mHandler.removeMessages(0);
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_POWER_REPORT_INTERVAL) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_POWER_REPORT_INTERVAL) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -291,8 +286,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
                 dismissLoadingProgressDialog();
                 mHandler.removeMessages(0);
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_ENERGY_REPORT_INTERVAL) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_ENERGY_REPORT_INTERVAL) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

@@ -100,8 +100,7 @@ public class OTAActivity extends BaseActivity<ActivityOtaMk03ye060Binding> {
             }, 50 * 1000);
             showLoadingProgressDialog();
             setOTA(firmwareFileUrlStr, otaType == 0 ? MQTTConstants.CONFIG_MSG_ID_OTA : MQTTConstants.CONFIG_MSG_ID_OTA_BLE);
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_OTA_RESULT || msg_id == MQTTConstants.NOTIFY_MSG_ID_OTA_BLE_RESULT) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_OTA_RESULT || msg_id == MQTTConstants.NOTIFY_MSG_ID_OTA_BLE_RESULT) {
             Type type = new TypeToken<MsgNotify<JsonObject>>() {
             }.getType();
             MsgNotify<JsonObject> result = new Gson().fromJson(message, type);
@@ -114,8 +113,7 @@ public class OTAActivity extends BaseActivity<ActivityOtaMk03ye060Binding> {
             } else {
                 ToastUtils.showToast(this, R.string.update_failed);
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_OTA || msg_id == MQTTConstants.CONFIG_MSG_ID_OTA_BLE) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_OTA || msg_id == MQTTConstants.CONFIG_MSG_ID_OTA_BLE) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

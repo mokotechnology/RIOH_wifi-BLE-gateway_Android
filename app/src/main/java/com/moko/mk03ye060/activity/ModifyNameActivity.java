@@ -57,7 +57,7 @@ public class ModifyNameActivity extends BaseActivity<ActivityModifyDeviceNameMk0
             return;
         }
         device.name = name;
-        DBTools.getInstance(this).updateDevice(device);
+        DBTools.getInstance(getApplicationContext()).updateDevice(device);
         // 跳转首页，刷新数据
         Intent intent = new Intent(this, MainActivity.class);
         intent.putExtra(AppConstants.EXTRA_KEY_FROM_ACTIVITY, TAG);

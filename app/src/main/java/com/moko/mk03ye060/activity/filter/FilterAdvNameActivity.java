@@ -119,8 +119,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
                     index++;
                 }
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_ADV_NAME) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_ADV_NAME) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

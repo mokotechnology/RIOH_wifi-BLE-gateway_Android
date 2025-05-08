@@ -38,7 +38,7 @@ public class FilterTLMActivity extends BaseActivity<ActivityFilterTlmMk03ye060Bi
     private MQTTConfig appMqttConfig;
     private String mAppTopic;
     public Handler mHandler;
-    private final String[] mValues = {"version 0","version 1","all"};
+    private final String[] mValues = {"version 0", "version 1", "all"};
     private int mSelected;
 
     @Override
@@ -86,8 +86,7 @@ public class FilterTLMActivity extends BaseActivity<ActivityFilterTlmMk03ye060Bi
             mBind.cbTlm.setChecked(result.data.get("switch_value").getAsInt() == 1);
             mSelected = result.data.get("tlm_version").getAsInt();
             mBind.tvTlmVersion.setText(mValues[mSelected]);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_TLM) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_TLM) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

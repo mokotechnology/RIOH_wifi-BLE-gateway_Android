@@ -81,8 +81,7 @@ public class FilterUIDActivity extends BaseActivity<ActivityFilterUidMk03ye060Bi
             mBind.cbUid.setChecked(result.data.get("switch_value").getAsInt() == 1);
             mBind.etUidNamespace.setText(result.data.get("namespace").getAsString());
             mBind.etUidInstanceId.setText(result.data.get("instance").getAsString());
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_UID) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_UID) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

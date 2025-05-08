@@ -126,8 +126,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringMk0
                 getPowerMeteringData();
                 getEnergyData();
             }
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_POWER_DATA || msg_id == MQTTConstants.NOTIFY_MSG_ID_POWER_DATA) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_POWER_DATA || msg_id == MQTTConstants.NOTIFY_MSG_ID_POWER_DATA) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -138,8 +137,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringMk0
             mBind.tvVoltage.setText(voltage);
             mBind.tvCurrentMa.setText(String.valueOf(current));
             mBind.tvPower.setText(power);
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_ENERGY_DATA || msg_id == MQTTConstants.NOTIFY_MSG_ID_ENERGY_DATA) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_ENERGY_DATA || msg_id == MQTTConstants.NOTIFY_MSG_ID_ENERGY_DATA) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -148,9 +146,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringMk0
             mHandler.removeMessages(0);
             String energy = result.data.get("energy").getAsString();
             mBind.tvEnergy.setText(energy);
-        }
-
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_RESET_ENERGY_DATA) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_RESET_ENERGY_DATA) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

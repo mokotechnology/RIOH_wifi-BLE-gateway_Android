@@ -81,8 +81,7 @@ public class UploadDataOptionActivity extends BaseActivity<ActivityUploadDataOpt
             mBind.cbTimestamp.setChecked(result.data.get("timestamp").getAsInt() == 1);
             mBind.cbRawDataAdv.setChecked(result.data.get("adv_data").getAsInt() == 1);
             mBind.cbRawDataRsp.setChecked(result.data.get("rsp_data").getAsInt() == 1);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_UPLOAD_DATA_OPTION) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_UPLOAD_DATA_OPTION) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

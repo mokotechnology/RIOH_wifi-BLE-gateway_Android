@@ -106,8 +106,7 @@ public class ModifySettingsActivity extends BaseActivity<ActivityModifySettingsM
             mqttDeviceConfig.lwtRetain = result.data.get("lwt_retain").getAsInt() == 1;
             mqttDeviceConfig.lwtTopic = result.data.get("lwt_topic").getAsString();
             mqttDeviceConfig.lwtPayload = result.data.get("lwt_payload").getAsString();
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_REBOOT) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_REBOOT) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -120,23 +119,23 @@ public class ModifySettingsActivity extends BaseActivity<ActivityModifySettingsM
                 mMokoDevice.topicSubscribe = mqttDeviceConfig.topicSubscribe;
                 MQTTConfig mqttConfig = new Gson().fromJson(mMokoDevice.mqttInfo, MQTTConfig.class);
                 mqttConfig.host = mqttDeviceConfig.host;
-                mqttConfig.port =  mqttDeviceConfig.port;
+                mqttConfig.port = mqttDeviceConfig.port;
                 mqttConfig.clientId = mqttDeviceConfig.clientId;
                 mqttConfig.username = mqttDeviceConfig.username;
                 mqttConfig.password = mqttDeviceConfig.password;
-                mqttConfig.topicSubscribe =  mqttDeviceConfig.topicSubscribe;
+                mqttConfig.topicSubscribe = mqttDeviceConfig.topicSubscribe;
                 mqttConfig.topicPublish = mqttDeviceConfig.topicPublish;
-                mqttConfig.qos = mqttDeviceConfig.qos ;
+                mqttConfig.qos = mqttDeviceConfig.qos;
                 mqttConfig.cleanSession = mqttDeviceConfig.cleanSession;
                 mqttConfig.connectMode = mqttDeviceConfig.connectMode;
-                mqttConfig.keepAlive =  mqttDeviceConfig.keepAlive;
+                mqttConfig.keepAlive = mqttDeviceConfig.keepAlive;
                 mqttConfig.lwtEnable = mqttDeviceConfig.lwtEnable;
                 mqttConfig.lwtQos = mqttDeviceConfig.lwtQos;
-                mqttConfig.lwtRetain =  mqttDeviceConfig.lwtRetain;
-                mqttConfig.lwtTopic =  mqttDeviceConfig.lwtTopic;
+                mqttConfig.lwtRetain = mqttDeviceConfig.lwtRetain;
+                mqttConfig.lwtTopic = mqttDeviceConfig.lwtTopic;
                 mqttConfig.lwtPayload = mqttDeviceConfig.lwtPayload;
                 mMokoDevice.mqttInfo = new Gson().toJson(mqttConfig, MQTTConfig.class);
-                DBTools.getInstance(this).updateDevice(mMokoDevice);
+                DBTools.getInstance(getApplicationContext()).updateDevice(mMokoDevice);
                 mBind.tvName.postDelayed(() -> {
                     dismissLoadingProgressDialog();
                     mHandler.removeMessages(0);

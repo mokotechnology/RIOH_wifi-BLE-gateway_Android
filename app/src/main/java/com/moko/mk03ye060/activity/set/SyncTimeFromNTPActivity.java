@@ -90,8 +90,7 @@ public class SyncTimeFromNTPActivity extends BaseActivity<ActivitySyncFromNtpMk0
             mHandler.removeMessages(0);
             mBind.cbSyncSwitch.setChecked(result.data.get("switch_value").getAsInt() == 1);
             mBind.etNtpServer.setText(result.data.get("server").getAsString());
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_NTP_SERVER) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_NTP_SERVER) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

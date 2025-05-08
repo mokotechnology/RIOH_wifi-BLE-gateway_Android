@@ -141,8 +141,7 @@ public class ModifyWifiSettingsActivity extends BaseActivity<ActivityModifyWifiS
                 mBind.clCert.setVisibility(mEAPTypeSelected == 2 ? View.VISIBLE : View.GONE);
                 mBind.clKey.setVisibility(mEAPTypeSelected == 2 ? View.VISIBLE : View.GONE);
             }
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_DEVICE_STATUS) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_DEVICE_STATUS) {
             Type type = new TypeToken<MsgNotify<JsonObject>>() {
             }.getType();
             MsgNotify<JsonObject> result = new Gson().fromJson(message, type);
@@ -161,8 +160,7 @@ public class ModifyWifiSettingsActivity extends BaseActivity<ActivityModifyWifiS
             }, 30 * 1000);
             showLoadingProgressDialog();
             setWifiSettings();
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_SETTINGS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_SETTINGS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -193,8 +191,7 @@ public class ModifyWifiSettingsActivity extends BaseActivity<ActivityModifyWifiS
             } else {
                 ToastUtils.showToast(this, "Set up failed");
             }
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_WIFI_CERT_RESULT) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_WIFI_CERT_RESULT) {
             Type type = new TypeToken<MsgNotify<JsonObject>>() {
             }.getType();
             MsgNotify<JsonObject> result = new Gson().fromJson(message, type);

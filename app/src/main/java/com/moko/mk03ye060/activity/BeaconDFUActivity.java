@@ -90,8 +90,7 @@ public class BeaconDFUActivity extends BaseActivity<ActivityBeaconDfuMk03ye060Bi
             int percent = result.data.get("percent").getAsInt();
             if (!isFinishing() && mLoadingMessageDialog != null && mLoadingMessageDialog.isResumed())
                 mLoadingMessageDialog.setMessage(String.format("Beacon DFU process: %d%%", percent));
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_DFU_RESULT) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_DFU_RESULT) {
             Type type = new TypeToken<MsgNotify<JsonObject>>() {
             }.getType();
             MsgNotify<JsonObject> result = new Gson().fromJson(message, type);
@@ -105,8 +104,7 @@ public class BeaconDFUActivity extends BaseActivity<ActivityBeaconDfuMk03ye060Bi
             intent.putExtra("code", resultCode);
             setResult(RESULT_OK, intent);
             finish();
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_DFU) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_DFU) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -115,8 +113,7 @@ public class BeaconDFUActivity extends BaseActivity<ActivityBeaconDfuMk03ye060Bi
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             showLoadingMessageDialog("Beacon DFU process: 0%", false);
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISCONNECTED
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISCONNECTED
                 || msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_DISCONNECT) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);

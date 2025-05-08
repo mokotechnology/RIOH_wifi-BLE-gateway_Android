@@ -115,7 +115,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             XLog.e(e);
             return;
         }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_OTHER_WRITE_CHAR_VALUE){
+        if (msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_OTHER_WRITE_CHAR_VALUE) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -125,8 +125,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "write failed");
             }
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_CHANGE_NOTIFY_ENABLE) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_CHANGE_NOTIFY_ENABLE) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<BleCharResponse>>() {
@@ -150,8 +149,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             }
             mAdapter.replaceData(mBleOtherChars);
             ToastUtils.showToast(this, "Setup succeed!");
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_READ_CHAR_VALUE) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_READ_CHAR_VALUE) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<BleCharResponse>>() {
@@ -175,8 +173,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             }
             mAdapter.replaceData(mBleOtherChars);
             ToastUtils.showToast(this, "Setup succeed!");
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_NOTIFY_CHAR_VALUE) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_NOTIFY_CHAR_VALUE) {
             Type type = new TypeToken<MsgNotify<BleCharResponse>>() {
             }.getType();
             MsgNotify<BleCharResponse> result = new Gson().fromJson(message, type);
@@ -193,8 +190,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
                 }
             }
             mAdapter.replaceData(mBleOtherChars);
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_WRITE_CHAR_VALUE) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_WRITE_CHAR_VALUE) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<BleCharResponse>>() {
@@ -208,8 +204,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
                 return;
             }
             ToastUtils.showToast(this, "Setup succeed!");
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_DISCONNECTED
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_DISCONNECTED
                 || msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_DISCONNECT) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
@@ -226,7 +221,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onDeviceModifyNameEvent(DeviceModifyNameEvent event) {
         // 修改了设备名称
-        MokoDevice device = DBTools.getInstance(BleOtherInfoActivity.this).selectDevice(mMokoDevice.mac);
+        MokoDevice device = DBTools.getInstance(getApplicationContext()).selectDevice(mMokoDevice.mac);
         mMokoDevice.name = device.name;
         mBind.tvDeviceName.setText(mMokoDevice.name);
     }

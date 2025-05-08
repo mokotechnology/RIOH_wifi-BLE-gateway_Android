@@ -88,8 +88,7 @@ public class FilterUrlActivity extends BaseActivity<ActivityFilterUrlMk03ye060Bi
             mHandler.removeMessages(0);
             mBind.cbUrl.setChecked(result.data.get("switch_value").getAsInt() == 1);
             mBind.etUrl.setText(result.data.get("url").getAsString());
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_URL) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_URL) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

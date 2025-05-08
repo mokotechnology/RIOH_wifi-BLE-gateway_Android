@@ -163,8 +163,7 @@ public class AdvertiseIBeaconActivity extends BaseActivity<ActivityAdvertiseIbea
             mBind.tvTxPowerVal.setText(txPowerArr[mSelected]);
             int rssi1M = result.data.get("rssi_1m").getAsInt();
             mBind.sbRssiFilter.setProgress(rssi1M + 100);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_BEACON_PARAMS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_BEACON_PARAMS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

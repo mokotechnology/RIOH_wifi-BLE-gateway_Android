@@ -89,8 +89,7 @@ public class ModifyNetworkSettingsActivity extends BaseActivity<ActivityNetworkS
             mBind.etMask.setText(result.data.get("netmask").getAsString());
             mBind.etGateway.setText(result.data.get("gw").getAsString());
             mBind.etDns.setText(result.data.get("dns").getAsString());
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_NETWORK_SETTINGS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_NETWORK_SETTINGS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

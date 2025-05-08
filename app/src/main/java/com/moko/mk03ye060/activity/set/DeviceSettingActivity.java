@@ -99,8 +99,7 @@ public class DeviceSettingActivity extends BaseActivity<ActivityDeviceSettingMk0
             } else {
                 ToastUtils.showToast(this, "Set up failed");
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_RESET) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_RESET) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -122,7 +121,7 @@ public class DeviceSettingActivity extends BaseActivity<ActivityDeviceSettingMk0
                         XLog.e(e);
                     }
                 }
-                DBTools.getInstance(this).deleteDevice(mMokoDevice);
+                DBTools.getInstance(getApplicationContext()).deleteDevice(mMokoDevice);
                 EventBus.getDefault().post(new DeviceDeletedEvent(mMokoDevice.id));
                 mBind.tvName.postDelayed(() -> {
                     dismissLoadingProgressDialog();
@@ -140,7 +139,7 @@ public class DeviceSettingActivity extends BaseActivity<ActivityDeviceSettingMk0
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onDeviceModifyNameEvent(DeviceModifyNameEvent event) {
         // 修改了设备名称
-        MokoDevice device = DBTools.getInstance(this).selectDevice(mMokoDevice.mac);
+        MokoDevice device = DBTools.getInstance(getApplicationContext()).selectDevice(mMokoDevice.mac);
         mMokoDevice.name = device.name;
         mBind.tvName.setText(mMokoDevice.name);
     }
@@ -182,7 +181,7 @@ public class DeviceSettingActivity extends BaseActivity<ActivityDeviceSettingMk0
         etDeviceName.postDelayed(() -> showKeyboard(etDeviceName), 300);
     }
 
-    private void start(Class<?> clazz){
+    private void start(Class<?> clazz) {
         if (isWindowLocked()) return;
         if (!MQTTSupport.getInstance().isConnected()) {
             ToastUtils.showToast(this, R.string.network_error);

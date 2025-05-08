@@ -86,8 +86,7 @@ public class FilterBXPButtonActivity extends BaseActivity<ActivityFilterBxpButto
             mBind.cbDoublePressMode.setChecked(result.data.get("double_press").getAsInt() == 1);
             mBind.cbLongPressMode.setChecked(result.data.get("long_press").getAsInt() == 1);
             mBind.cbAbnormalInactivityMode.setChecked(result.data.get("abnormal_inactivity").getAsInt() == 1);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_BUTTON) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_BUTTON) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -118,7 +117,7 @@ public class FilterBXPButtonActivity extends BaseActivity<ActivityFilterBxpButto
         jsonObject.addProperty("switch_value", mBind.cbEnable.isChecked() ? 1 : 0);
         jsonObject.addProperty("single_press", mBind.cbSinglePressMode.isChecked() ? 1 : 0);
         jsonObject.addProperty("double_press", mBind.cbDoublePressMode.isChecked() ? 1 : 0);
-        jsonObject.addProperty("long_press",  mBind.cbLongPressMode.isChecked() ? 1 : 0);
+        jsonObject.addProperty("long_press", mBind.cbLongPressMode.isChecked() ? 1 : 0);
         jsonObject.addProperty("abnormal_inactivity", mBind.cbAbnormalInactivityMode.isChecked() ? 1 : 0);
         String message = assembleWriteCommonData(msgId, mMokoDevice.mac, jsonObject);
         try {

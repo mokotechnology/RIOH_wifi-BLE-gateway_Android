@@ -141,8 +141,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
                 alarmStatusStr = String.format("Mode %s triggered", mode);
             }
             mBind.tvAlarmStatus.setText(alarmStatusStr);
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISMISS_ALARM) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISMISS_ALARM) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<BXPButtonInfo>>() {
@@ -162,8 +161,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
             }, 30 * 1000);
             showLoadingProgressDialog();
             getBXPButtonStatus();
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISCONNECTED
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISCONNECTED
                 || msg_id == MQTTConstants.CONFIG_MSG_ID_BLE_DISCONNECT) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
@@ -180,7 +178,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onDeviceModifyNameEvent(DeviceModifyNameEvent event) {
         // 修改了设备名称
-        MokoDevice device = DBTools.getInstance(BXPButtonInfoActivity.this).selectDevice(mMokoDevice.mac);
+        MokoDevice device = DBTools.getInstance(getApplicationContext()).selectDevice(mMokoDevice.mac);
         mMokoDevice.name = device.name;
         mBind.tvDeviceName.setText(mMokoDevice.name);
     }
@@ -208,6 +206,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
         intent.putExtra(AppConstants.EXTRA_KEY_MAC, mBXPButtonInfo.mac);
         startBeaconDFU.launch(intent);
     }
+
     private final ActivityResultLauncher<Intent> startBeaconDFU = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK && null != result.getData()) {
             int code = result.getData().getIntExtra("code", 0);

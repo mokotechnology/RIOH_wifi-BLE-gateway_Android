@@ -42,7 +42,7 @@ public class SyncDeviceActivity extends BaseActivity<ActivityDevicesBinding> imp
 
     @Override
     protected void onCreate() {
-        devices = DBTools.getInstance(this).selectAllDevice();
+        devices = DBTools.getInstance(getApplicationContext()).selectAllDevice();
         adapter = new SyncDeviceAdapter();
         adapter.openLoadAnimation();
         adapter.replaceData(devices);

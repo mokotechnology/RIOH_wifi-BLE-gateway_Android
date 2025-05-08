@@ -9,7 +9,9 @@
     android:gravity="center_vertical"
     android:minHeight="30dp"
     android:paddingStart="12dp"
+    android:paddingTop="3dp"
     android:paddingEnd="12dp"
+    android:paddingBottom="3dp"
     android:textColor="@color/black_333333"
     android:textSize="15sp"
     tools:text="SSID：MKtest13，BSSID：1A342C5F2341，RSSI：-30，channel：30">

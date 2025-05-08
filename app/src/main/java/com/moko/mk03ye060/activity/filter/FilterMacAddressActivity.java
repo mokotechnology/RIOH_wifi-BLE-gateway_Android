@@ -109,8 +109,7 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
                     index++;
                 }
             }
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_MAC_ADDRESS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_MAC_ADDRESS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

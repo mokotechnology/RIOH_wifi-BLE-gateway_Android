@@ -84,8 +84,7 @@ public class FilterIBeaconActivity extends BaseActivity<ActivityFilterIbeaconMk0
             mBind.etIbeaconMajorMax.setText(String.valueOf(result.data.get("max_major").getAsInt()));
             mBind.etIbeaconMinorMin.setText(String.valueOf(result.data.get("min_minor").getAsInt()));
             mBind.etIbeaconMinorMax.setText(String.valueOf(result.data.get("max_minor").getAsInt()));
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_IBEACON) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_IBEACON) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

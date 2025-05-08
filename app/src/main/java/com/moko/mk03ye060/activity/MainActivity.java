@@ -185,7 +185,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
         if (!devices.isEmpty()) {
             for (MokoDevice device : devices) {
                 if (device.mac.equals(event.getMac())) {
-                    device.name = DBTools.getInstance(this).selectDevice(device.mac).name;
+                    device.name = DBTools.getInstance(getApplicationContext()).selectDevice(device.mac).name;
                     break;
                 }
             }
@@ -213,7 +213,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
             if (ModifyNameActivity.TAG.equals(from)
                     || DeviceSettingActivity.TAG.equals(from)) {
                 devices.clear();
-                devices.addAll(DBTools.getInstance(this).selectAllDevice());
+                devices.addAll(DBTools.getInstance(getApplicationContext()).selectAllDevice());
                 if (!TextUtils.isEmpty(mac)) {
                     for (final MokoDevice device : devices) {
                         if (mac.equals(device.mac)) {
@@ -243,7 +243,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
             }
             if (ModifySettingsActivity.TAG.equals(from)) {
                 if (!TextUtils.isEmpty(mac)) {
-                    MokoDevice mokoDevice = DBTools.getInstance(this).selectDevice(mac);
+                    MokoDevice mokoDevice = DBTools.getInstance(getApplicationContext()).selectDevice(mac);
                     for (final MokoDevice device : devices) {
                         if (mac.equals(device.mac)) {
                             if (TextUtils.isEmpty(mAppMqttConfig.topicSubscribe)) {
@@ -264,7 +264,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
 
                                     }
                                 } catch (MqttException e) {
-                                    e.printStackTrace();
+                                    XLog.e(e);
                                 }
                             }
                             device.mqttInfo = mokoDevice.mqttInfo;
@@ -282,8 +282,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
     }
 
     public void setAppMQTTConfig(View view) {
-        if (isWindowLocked())
-            return;
+        if (isWindowLocked()) return;
         startActivityForResult(new Intent(this, SetAppMQTTActivity.class), AppConstants.REQUEST_CODE_MQTT_CONFIG_APP);
     }
 
@@ -421,14 +420,14 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
                             && !mokoDevice.lwtTopic.equals(mokoDevice.topicPublish))
                         MQTTSupport.getInstance().unSubscribe(mokoDevice.lwtTopic);
                 } catch (MqttException e) {
-                    e.printStackTrace();
+                    XLog.e(e);
                 }
             }
             XLog.i(String.format("删除设备:%s", mokoDevice.name));
-            DBTools.getInstance(MainActivity.this).deleteDevice(mokoDevice);
+            DBTools.getInstance(getApplicationContext()).deleteDevice(mokoDevice);
             EventBus.getDefault().post(new DeviceDeletedEvent(mokoDevice.id));
             devices.remove(mokoDevice);
-            adapter.replaceData(devices);
+            this.adapter.replaceData(devices);
             if (devices.isEmpty()) {
                 mBind.rlEmpty.setVisibility(View.VISIBLE);
                 mBind.rvDeviceList.setVisibility(View.GONE);
@@ -443,7 +442,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
             try {
                 MQTTSupport.getInstance().subscribe(mAppMqttConfig.topicSubscribe, mAppMqttConfig.qos);
             } catch (MqttException e) {
-                e.printStackTrace();
+                XLog.e(e);
             }
         } else {
             if (devices.isEmpty())
@@ -459,27 +458,23 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
                             && !device.lwtTopic.equals(device.topicPublish))
                         MQTTSupport.getInstance().subscribe(device.lwtTopic, mAppMqttConfig.qos);
                 } catch (MqttException e) {
-                    e.printStackTrace();
+                    XLog.e(e);
                 }
             }
         }
     }
 
     private void updateDeviceNetworkStatus(MQTTMessageArrivedEvent event) {
-        if (devices.isEmpty()) {
-            return;
-        }
-        final String topic = event.getTopic();
+        if (devices.isEmpty()) return;
         final String message = event.getMessage();
-        if (TextUtils.isEmpty(message))
-            return;
+        if (TextUtils.isEmpty(message)) return;
         int msg_id;
         try {
             JsonObject object = new Gson().fromJson(message, JsonObject.class);
             JsonElement element = object.get("msg_id");
             msg_id = element.getAsInt();
         } catch (Exception e) {
-            e.printStackTrace();
+            XLog.e(e);
             return;
         }
         // 收到任何信息都认为在线，除了遗愿信息
@@ -532,7 +527,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode != RESULT_OK)
             return;
-        if (requestCode == AppConstants.REQUEST_CODE_MQTT_CONFIG_APP) {
+        if (requestCode == AppConstants.REQUEST_CODE_MQTT_CONFIG_APP && null != data) {
             mAppMqttConfigStr = data.getStringExtra(AppConstants.EXTRA_KEY_MQTT_CONFIG_APP);
             mAppMqttConfig = new Gson().fromJson(mAppMqttConfigStr, MQTTConfig.class);
             mBind.tvTitle.setText(getString(R.string.app_name));
@@ -584,7 +579,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
         } else {
             AlertMessageDialog dialog = new AlertMessageDialog();
             dialog.setMessage(R.string.main_exit_tips);
-            dialog.setOnAlertConfirmListener(() -> finish());
+            dialog.setOnAlertConfirmListener(this::finish);
             dialog.show(getSupportFragmentManager());
         }
     }

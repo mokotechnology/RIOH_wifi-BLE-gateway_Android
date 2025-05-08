@@ -128,8 +128,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
             mHandler.removeMessages(0);
             mScanSwitch = result.data.get("scan_switch").getAsInt() == 1;
             changeView();
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_SCAN_RESULT) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_SCAN_RESULT) {
             Type type = new TypeToken<MsgNotify<List<JsonObject>>>() {
             }.getType();
             MsgNotify<List<JsonObject>> result = new Gson().fromJson(message, type);
@@ -140,8 +139,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
             }
             mBind.tvScanDeviceTotal.setText(getString(R.string.scan_device_total, mScanDevices.size()));
             mAdapter.replaceData(mScanDevices);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_SCAN_CONFIG) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_SCAN_CONFIG) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -154,8 +152,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
             } else {
                 ToastUtils.showToast(this, "Set up failed");
             }
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_BLE_CONNECTED_LIST) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_BLE_CONNECTED_LIST) {
             Type type = new TypeToken<MsgReadResult<BleConnectedList>>() {
             }.getType();
             MsgReadResult<BleConnectedList> result = new Gson().fromJson(message, type);
@@ -177,8 +174,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
                 intent.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
                 startActivity(intent);
             }
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_INFO) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_INFO) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<BXPButtonInfo>>() {
@@ -198,8 +194,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
             mConnectedBXPButtonInfo.software_version = bxpButtonInfo.software_version;
             mConnectedBXPButtonInfo.firmware_version = bxpButtonInfo.firmware_version;
             readBXPButtonStatus(bxpButtonInfo.mac);
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_STATUS) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_STATUS) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<BXPButtonInfo>>() {
@@ -222,8 +217,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
             intent.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
             intent.putExtra(AppConstants.EXTRA_KEY_BXP_BUTTON_INFO, mConnectedBXPButtonInfo);
             startActivity(intent);
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_INFO) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_OTHER_INFO) {
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             Type type = new TypeToken<MsgNotify<OtherDeviceInfo>>() {
@@ -247,7 +241,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onDeviceModifyNameEvent(DeviceModifyNameEvent event) {
         // 修改了设备名称
-        MokoDevice device = DBTools.getInstance(DeviceDetailActivity.this).selectDevice(mMokoDevice.mac);
+        MokoDevice device = DBTools.getInstance(getApplicationContext()).selectDevice(mMokoDevice.mac);
         mMokoDevice.name = device.name;
         mBind.tvDeviceName.setText(mMokoDevice.name);
     }

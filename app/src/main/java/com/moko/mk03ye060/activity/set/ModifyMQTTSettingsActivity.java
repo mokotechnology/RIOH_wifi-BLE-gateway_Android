@@ -199,8 +199,7 @@ public class ModifyMQTTSettingsActivity extends BaseActivity<ActivityMqttDeviceM
             }, 30 * 1000);
             showLoadingProgressDialog();
             setMqttSettings();
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_MQTT_SETTINGS) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_MQTT_SETTINGS) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -224,8 +223,7 @@ public class ModifyMQTTSettingsActivity extends BaseActivity<ActivityMqttDeviceM
             lwtFragment.setLwtRetain(result.data.get("lwt_retain").getAsInt() == 1);
             lwtFragment.setTopic(result.data.get("lwt_topic").getAsString());
             lwtFragment.setPayload(result.data.get("lwt_payload").getAsString());
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_MQTT_SETTINGS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_MQTT_SETTINGS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -276,8 +274,7 @@ public class ModifyMQTTSettingsActivity extends BaseActivity<ActivityMqttDeviceM
             } else {
                 ToastUtils.showToast(this, "Set up failed");
             }
-        }
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_MQTT_CERT_RESULT) {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_MQTT_CERT_RESULT) {
             Type type = new TypeToken<MsgNotify<JsonObject>>() {
             }.getType();
             MsgNotify<JsonObject> result = new Gson().fromJson(message, type);

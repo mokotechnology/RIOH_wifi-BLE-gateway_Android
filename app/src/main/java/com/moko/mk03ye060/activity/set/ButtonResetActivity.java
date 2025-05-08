@@ -94,8 +94,7 @@ public class ButtonResetActivity extends BaseActivity<ActivityButtonResetMk03ye0
                 showLoadingProgressDialog();
                 setButtonReset(value);
             });
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_BUTTON_RESET) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_BUTTON_RESET) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

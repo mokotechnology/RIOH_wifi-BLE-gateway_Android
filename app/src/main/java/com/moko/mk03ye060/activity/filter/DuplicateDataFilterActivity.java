@@ -88,8 +88,7 @@ public class DuplicateDataFilterActivity extends BaseActivity<ActivityDuplicateD
             mBind.tvFilerBy.setText(mValues[mSelected]);
             mBind.rlFilteringPeriod.setVisibility(mSelected > 0 ? View.VISIBLE : View.GONE);
             mBind.etFilteringPeriod.setText(String.valueOf(result.data.get("timeout").getAsInt()));
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_DUPLICATE_DATA_FILTER) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_DUPLICATE_DATA_FILTER) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

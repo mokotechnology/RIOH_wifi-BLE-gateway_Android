@@ -70,6 +70,10 @@ public class WifiFilterUploadActivity extends BaseActivity<ActivityWifiFilterUpl
         });
     }
 
+    public void onBack(View view) {
+        finish();
+    }
+
     @SuppressLint("SetTextI18n")
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onMQTTMessageArrivedEvent(MQTTMessageArrivedEvent event) {
@@ -101,9 +105,5 @@ public class WifiFilterUploadActivity extends BaseActivity<ActivityWifiFilterUpl
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onDeviceOnlineEvent(DeviceOnlineEvent event) {
         super.offline(event, mMokoDevice.mac);
-    }
-
-    public void onBack(View view) {
-        finish();
     }
 }

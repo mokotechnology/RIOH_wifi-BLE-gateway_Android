@@ -81,8 +81,7 @@ public class NetworkReportIntervalActivity extends BaseActivity<ActivityNetworkR
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             mBind.etNetworkReportInterval.setText(String.valueOf(result.data.get("report_interval").getAsInt()));
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_NETWORK_REPORT_INTERVAL) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_NETWORK_REPORT_INTERVAL) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

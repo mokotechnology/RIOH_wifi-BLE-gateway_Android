@@ -91,8 +91,7 @@ public class IndicatorSettingActivity extends BaseActivity<ActivityIndicatorSett
             mBind.cbBleBroadcast.setChecked(bleBroadcastEnable == 1);
             mBind.cbServerConnecting.setChecked(serverConnectingEnable == 1);
             mBind.cbServerConnected.setChecked(serverConnectedEnable == 1);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_INDICATOR_STATUS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_INDICATOR_STATUS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

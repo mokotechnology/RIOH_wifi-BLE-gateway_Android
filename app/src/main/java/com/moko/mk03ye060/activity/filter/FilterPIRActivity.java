@@ -103,8 +103,7 @@ public class FilterPIRActivity extends BaseActivity<ActivityFilterPirMk03ye060Bi
             mBind.etPirMajorMax.setText(String.valueOf(result.data.get("max_major").getAsInt()));
             mBind.etPirMinorMin.setText(String.valueOf(result.data.get("min_minor").getAsInt()));
             mBind.etPirMinorMax.setText(String.valueOf(result.data.get("max_minor").getAsInt()));
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_PIR) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_PIR) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

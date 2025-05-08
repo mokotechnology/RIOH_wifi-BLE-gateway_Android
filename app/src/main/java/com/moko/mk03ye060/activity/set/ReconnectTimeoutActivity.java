@@ -80,8 +80,7 @@ public class ReconnectTimeoutActivity extends BaseActivity<ActivityReconnectTime
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             mBind.etReconnectTimeout.setText(String.valueOf(result.data.get("timeout").getAsInt()));
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_RECONNECT_TIMEOUT) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_RECONNECT_TIMEOUT) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

@@ -104,8 +104,7 @@ public class ScannerUploadOptionActivity extends BaseActivity<ActivityScannerUpl
             mBind.tvRssiFilterValue.setText(String.format("%ddBm", rssi));
             mBind.tvRssiFilterTips.setText(getString(R.string.rssi_filter, rssi));
             getFilterRelationship();
-        }
-        if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_RELATIONSHIP) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_RELATIONSHIP) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -114,9 +113,7 @@ public class ScannerUploadOptionActivity extends BaseActivity<ActivityScannerUpl
             mRelationshipSelected = relation;
             mBind.tvFilterRelationship.setText(mRelationshipValues[relation]);
             getFilterPhy();
-        }
-
-        if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_PHY) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_PHY) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -125,24 +122,21 @@ public class ScannerUploadOptionActivity extends BaseActivity<ActivityScannerUpl
             mHandler.removeMessages(0);
             phySelected = result.data.get("phy_filter").getAsInt();
             mBind.tvFilterPhy.setText(phyArr[phySelected]);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_RSSI) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_RSSI) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             if (result.result_code != 0) return;
             setFilterRelationship();
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_RELATIONSHIP) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_RELATIONSHIP) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             if (result.result_code != 0) return;
             setFilterPhy();
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_PHY) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_PHY) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

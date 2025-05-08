@@ -130,8 +130,7 @@ public class SystemTimeActivity extends BaseActivity<ActivitySystemTimeMk03ye060
                 mHandler.postDelayed(this::dismissLoadingProgressDialog, 30 * 1000);
                 getSystemTime();
             }, 30 * 1000);
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_SYSTEM_TIME) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_SYSTEM_TIME) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

@@ -132,7 +132,7 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
                         tvCondition.setText("Condition C");
                     }
                     String dataTypeStr = jsonElement.getAsJsonObject().get("type").getAsString();
-                    int dataType = Integer.parseInt(dataTypeStr,16);
+                    int dataType = Integer.parseInt(dataTypeStr, 16);
                     int start = jsonElement.getAsJsonObject().get("start").getAsInt();
                     int end = jsonElement.getAsJsonObject().get("end").getAsInt();
                     etDataType.setText(dataType == 0 ? "" : dataTypeStr);
@@ -146,9 +146,7 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
             } else {
                 mBind.clOtherRelationship.setVisibility(View.GONE);
             }
-
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_OTHER) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_OTHER) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

@@ -81,8 +81,7 @@ public class CommunicationTimeoutActivity extends BaseActivity<ActivityCommunica
             dismissLoadingProgressDialog();
             mHandler.removeMessages(0);
             mBind.etCommunicationTimeout.setText(String.valueOf(result.data.get("timeout").getAsInt()));
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_COMMUNICATION_TIMEOUT) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_COMMUNICATION_TIMEOUT) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);

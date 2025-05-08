@@ -101,8 +101,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
             mBind.tvFilterByBxpTag.setText(result.data.get("bxp_tag").getAsInt() == 1 ? "ON" : "OFF");
             mBind.tvFilterByPir.setText(result.data.get("pir").getAsInt() == 1 ? "ON" : "OFF");
             mBind.tvFilterByOther.setText(result.data.get("other").getAsInt() == 1 ? "ON" : "OFF");
-        }
-        if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_DEVICE_INFO
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_DEVICE_INFO
                 || msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_ACC
                 || msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_BXP_TH) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
