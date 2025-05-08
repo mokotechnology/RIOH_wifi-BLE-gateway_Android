@@ -14,7 +14,7 @@ import android.provider.MediaStore;
 
 import com.elvishew.xlog.XLog;
 import com.moko.mk03ye060.BuildConfig;
-import com.moko.mk03ye060.activity.RemoteMainWithMeteringActivity;
+import com.moko.mk03ye060.activity.MainActivity;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -48,7 +48,7 @@ public class IOUtils {
         boolean exist = isSdCardExist();
         String sdpath = "";
         if (exist) {
-            sdpath = RemoteMainWithMeteringActivity.PATH_LOGCAT;
+            sdpath = MainActivity.PATH_LOGCAT;
         }
         return sdpath;
 
@@ -64,7 +64,7 @@ public class IOUtils {
         String filepath = "";
         File file;
         // 优先保存到SD卡中
-        file = new File(RemoteMainWithMeteringActivity.PATH_LOGCAT, CRASH_FILE);
+        file = new File(MainActivity.PATH_LOGCAT, CRASH_FILE);
         try {
             if (file.exists()) {
                 filepath = file.getAbsolutePath();
@@ -85,7 +85,7 @@ public class IOUtils {
      */
     public static String getFilePath(String fileName) {
         String filepath = "";
-        File file = new File(RemoteMainWithMeteringActivity.PATH_LOGCAT, fileName);
+        File file = new File(MainActivity.PATH_LOGCAT, fileName);
         try {
             if (file.exists()) {
                 filepath = file.getAbsolutePath();
@@ -127,28 +127,6 @@ public class IOUtils {
         }
     }
 
-
-    /**
-     * 获取文件内容
-     *
-     * @return
-     */
-//    public static String getCrashLog() {
-//        try {
-//            File file = new File(getDefaultFilePath(null));
-//            if (!file.exists()) {
-//                file.createNewFile();
-//            }
-//            FileInputStream is = new FileInputStream(file);
-//            byte[] b = new byte[is.available()];
-//            is.read(b);
-//            String result = new String(b);
-//            return result;
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//        return "";
-//    }
 
     /**
      * 写文件内容
@@ -226,7 +204,7 @@ public class IOUtils {
         values.put(MediaStore.DownloadColumns.DISPLAY_NAME, file.getName());
         values.put(MediaStore.DownloadColumns.TITLE, file.getName());
         values.put(MediaStore.DownloadColumns.MIME_TYPE, "*/*");
-        values.put(MediaStore.DownloadColumns.RELATIVE_PATH, BuildConfig.IS_LIBRARY ? "Download/MKScannerPro" : "Download/MKRemoteGW03");
+        values.put(MediaStore.DownloadColumns.RELATIVE_PATH, BuildConfig.IS_LIBRARY ? "Download/MKScannerPro" : "Download/MK03YE060");
         Uri external = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
         Uri uri = null;
         ContentResolver cr = context.getContentResolver();

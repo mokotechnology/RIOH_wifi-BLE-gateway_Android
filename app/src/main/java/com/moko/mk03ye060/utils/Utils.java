@@ -13,7 +13,7 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 
 import com.moko.mk03ye060.BuildConfig;
-import com.moko.mk03ye060.activity.RemoteMainWithMeteringActivity;
+import com.moko.mk03ye060.activity.MainActivity;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,7 +25,7 @@ public class Utils {
 
 
     public static File getFile(String fileName) {
-        String devicePath = RemoteMainWithMeteringActivity.PATH_LOGCAT + File.separator + fileName;
+        String devicePath = MainActivity.PATH_LOGCAT + File.separator + fileName;
         File deviceListFile = new File(devicePath);
         if (!deviceListFile.exists()) {
             try {
@@ -61,7 +61,7 @@ public class Utils {
                 if (BuildConfig.IS_LIBRARY) {
                     uri = FileProvider.getUriForFile(context, "com.moko.mkscannerpro.fileprovider", files[0]);
                 } else {
-                    uri = FileProvider.getUriForFile(context, "com.moko.mkremotegw03.fileprovider", files[0]);
+                    uri = FileProvider.getUriForFile(context, "com.moko.mk03ye060.fileprovider", files[0]);
                 }
                 intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             } else {
@@ -81,7 +81,7 @@ public class Utils {
                     if (BuildConfig.IS_LIBRARY) {
                         uri = FileProvider.getUriForFile(context, "com.moko.mkscannerpro.fileprovider", files[0]);
                     } else {
-                        uri = FileProvider.getUriForFile(context, "com.moko.mkremotegw03.fileprovider", files[0]);
+                        uri = FileProvider.getUriForFile(context, "com.moko.mk03ye060.fileprovider", files[0]);
                     }
                     uris.add(uri);
                 } else {

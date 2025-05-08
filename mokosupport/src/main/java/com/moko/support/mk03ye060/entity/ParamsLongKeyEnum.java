@@ -1,9 +1,7 @@
 package com.moko.support.mk03ye060.entity;
 
 
-import java.io.Serializable;
-
-public enum ParamsLongKeyEnum implements Serializable {
+public enum ParamsLongKeyEnum  {
 
     KEY_MQTT_USERNAME(0x23),
     KEY_MQTT_PASSWORD(0x24),
@@ -16,7 +14,7 @@ public enum ParamsLongKeyEnum implements Serializable {
     KEY_FILTER_NAME_RULES(0x67),
     ;
 
-    private int paramsKey;
+    private final int paramsKey;
 
     ParamsLongKeyEnum(int paramsKey) {
         this.paramsKey = paramsKey;

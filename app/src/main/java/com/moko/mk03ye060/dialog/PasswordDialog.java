@@ -12,10 +12,10 @@ import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 
 import com.moko.mk03ye060.R;
-import com.moko.mk03ye060.databinding.DialogPasswordRemoteBinding;
+import com.moko.mk03ye060.databinding.DialogPasswordMk03ye060Binding;
 import com.moko.mk03ye060.utils.ToastUtils;
 
-public class PasswordDialog extends MokoBaseDialog<DialogPasswordRemoteBinding> {
+public class PasswordDialog extends MokoBaseDialog<DialogPasswordMk03ye060Binding> {
     public static final String TAG = PasswordDialog.class.getSimpleName();
 
     private final String FILTER_ASCII = "[ -~]*";
@@ -24,21 +24,17 @@ public class PasswordDialog extends MokoBaseDialog<DialogPasswordRemoteBinding> 
 
 
     @Override
-    protected DialogPasswordRemoteBinding getViewBind(LayoutInflater inflater, ViewGroup container) {
-        return DialogPasswordRemoteBinding.inflate(inflater, container, false);
+    protected DialogPasswordMk03ye060Binding getViewBind(LayoutInflater inflater, ViewGroup container) {
+        return DialogPasswordMk03ye060Binding.inflate(inflater, container, false);
     }
 
     @Override
     protected void onCreateView() {
-        InputFilter filter = new InputFilter() {
-            @Override
-            public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
-                if (!(source + "").matches(FILTER_ASCII)) {
-                    return "";
-                }
-
-                return null;
+        InputFilter filter = (source, start, end, dest, dstart, dend) -> {
+            if (!(source + "").matches(FILTER_ASCII)) {
+                return "";
             }
+            return null;
         };
         mBind.etPassword.setFilters(new InputFilter[]{new InputFilter.LengthFilter(10), filter});
         mBind.etPassword.addTextChangedListener(new TextWatcher() {

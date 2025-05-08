@@ -58,6 +58,8 @@ public class MQTTConstants {
     public static final int CONFIG_MSG_ID_ENERGY_REPORT_INTERVAL = 1083;
     public static final int CONFIG_MSG_ID_LOAD_CHANGE_ENABLE = 1085;
     public static final int CONFIG_MSG_ID_RESET_ENERGY_DATA = 1087;
+    public static final int CONFIG_MSG_ID_WIFI_FILTER_RSSI = 1090;
+    public static final int CONFIG_MSG_ID_WIFI_FILTER_MAC = 1091;
 
 
     // READ
@@ -102,6 +104,8 @@ public class MQTTConstants {
     public static final int READ_MSG_ID_ENERGY_REPORT_INTERVAL = 2083;
     public static final int READ_MSG_ID_ENERGY_DATA = 2084;
     public static final int READ_MSG_ID_LOAD_CHANGE_ENABLE = 2085;
+    public static final int READ_MSG_ID_WIFI_FILTER_RSSI = 2090;
+    public static final int READ_MSG_ID_WIFI_FILTER_MAC = 2091;
 
 
     // NOTIFY
@@ -112,6 +116,7 @@ public class MQTTConstants {
     public static final int NOTIFY_MSG_ID_WIFI_CERT_RESULT = 3022;
     public static final int NOTIFY_MSG_ID_MQTT_CERT_RESULT = 3032;
     public static final int NOTIFY_MSG_ID_BLE_SCAN_RESULT = 3070;
+    public static final int NOTIFY_MSG_ID_WIFI_FILTER_UPLOAD = 3071;
     public static final int NOTIFY_MSG_ID_BLE_BXP_BUTTON_CONNECT_RESULT = 3101;
     public static final int NOTIFY_MSG_ID_BLE_BXP_BUTTON_INFO = 3103;
     public static final int NOTIFY_MSG_ID_BLE_BXP_BUTTON_STATUS = 3105;

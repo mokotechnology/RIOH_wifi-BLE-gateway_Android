@@ -13,6 +13,7 @@ import com.moko.support.mk03ye060.task.SetPasswordTask;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 import androidx.annotation.IntRange;
 
@@ -370,25 +371,31 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask getMeteringReportEnable(){
+    public static OrderTask getIBeaconRssi1M() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_I_BEACON_RSSI1M);
+        return task;
+    }
+
+    public static OrderTask getMeteringReportEnable() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsKeyEnum.KEY_METERING_REPORT_ENABLE);
         return task;
     }
 
-    public static OrderTask getPowerReportInterval(){
+    public static OrderTask getPowerReportInterval() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsKeyEnum.KEY_POWER_REPORT_INTERVAL);
         return task;
     }
 
-    public static OrderTask getEnergyReportInterval(){
+    public static OrderTask getEnergyReportInterval() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsKeyEnum.KEY_ENERGY_REPORT_INTERVAL);
         return task;
     }
 
-    public static OrderTask getLoadDetectionNotifyEnable(){
+    public static OrderTask getLoadDetectionNotifyEnable() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsKeyEnum.KEY_LOAD_DETECTION_NOTIFY_ENABLE);
         return task;
@@ -649,7 +656,13 @@ public class OrderTaskAssembler {
 
     public static OrderTask setFilterRSSI(@IntRange(from = -127, to = 0) int rssi) {
         ParamsTask task = new ParamsTask();
-        task.setFilterRSSI(rssi);
+        task.setFilterRSSI(rssi, ParamsKeyEnum.KEY_FILTER_RSSI);
+        return task;
+    }
+
+    public static OrderTask setWifiFilterRSSI(@IntRange(from = -127, to = 0) int rssi) {
+        ParamsTask task = new ParamsTask();
+        task.setFilterRSSI(rssi, ParamsKeyEnum.KEY_WIFI_FILTER_RSSI);
         return task;
     }
 
@@ -661,19 +674,37 @@ public class OrderTaskAssembler {
 
     public static OrderTask setFilterMacPrecise(@IntRange(from = 0, to = 1) int enable) {
         ParamsTask task = new ParamsTask();
-        task.setFilterMacPrecise(enable);
+        task.setFilterMacPrecise(enable, ParamsKeyEnum.KEY_FILTER_MAC_PRECISE);
+        return task;
+    }
+
+    public static OrderTask setWifiFilterMacPrecise(@IntRange(from = 0, to = 1) int enable) {
+        ParamsTask task = new ParamsTask();
+        task.setFilterMacPrecise(enable, ParamsKeyEnum.KEY_WIFI_FILTER_MAC_PRECISE);
         return task;
     }
 
     public static OrderTask setFilterMacReverse(@IntRange(from = 0, to = 1) int enable) {
         ParamsTask task = new ParamsTask();
-        task.setFilterMacReverse(enable);
+        task.setFilterMacReverse(enable, ParamsKeyEnum.KEY_FILTER_MAC_PRECISE);
+        return task;
+    }
+
+    public static OrderTask setWifiFilterMacReverse(@IntRange(from = 0, to = 1) int enable) {
+        ParamsTask task = new ParamsTask();
+        task.setFilterMacReverse(enable, ParamsKeyEnum.KEY_WIFI_FILTER_MAC_REVERSE);
         return task;
     }
 
     public static OrderTask setFilterMacRules(ArrayList<String> filterMacRules) {
         ParamsTask task = new ParamsTask();
-        task.setFilterMacRules(filterMacRules);
+        task.setFilterMacRules(filterMacRules, ParamsKeyEnum.KEY_FILTER_MAC_RULES);
+        return task;
+    }
+
+    public static OrderTask setWifiFilterMacRules(List<String> filterMacRules) {
+        ParamsTask task = new ParamsTask();
+        task.setFilterMacRules(filterMacRules, ParamsKeyEnum.KEY_WIFI_FILTER_MAC_RULES);
         return task;
     }
 
@@ -779,6 +810,12 @@ public class OrderTaskAssembler {
         return task;
     }
 
+    public static OrderTask setIBeaconRssi1M(@IntRange(from = -100, to = 0) int rssi1M) {
+        ParamsTask task = new ParamsTask();
+        task.setIBeaconRssi1M(rssi1M);
+        return task;
+    }
+
     public static OrderTask setMeteringReportEnable(@IntRange(from = 0, to = 1) int enable) {
         ParamsTask task = new ParamsTask();
         task.setMeteringReportEnable(enable);
@@ -803,9 +840,33 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setUtcTime(){
+    public static OrderTask setUtcTime() {
         ParamsTask task = new ParamsTask();
         task.setCurrentUtcTime();
+        return task;
+    }
+
+    public static OrderTask getWifiFilterRSSI() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_RSSI);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterMacPrecise() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_MAC_PRECISE);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterMacReverse() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_MAC_REVERSE);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterMacRules() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_MAC_RULES);
         return task;
     }
 }

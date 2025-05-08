@@ -5,6 +5,7 @@ import android.os.Looper;
 import android.text.TextUtils;
 import android.view.View;
 
+import com.elvishew.xlog.XLog;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -17,7 +18,7 @@ import com.moko.ble.lib.task.OrderTaskResponse;
 import com.moko.ble.lib.utils.MokoUtils;
 import com.moko.mk03ye060.AppConstants;
 import com.moko.mk03ye060.base.BaseActivity;
-import com.moko.mk03ye060.databinding.ActivityMeteringSettingsBinding;
+import com.moko.mk03ye060.databinding.ActivityMeteringSettingsMk03ye060Binding;
 import com.moko.mk03ye060.entity.MQTTConfig;
 import com.moko.mk03ye060.entity.MokoDevice;
 import com.moko.mk03ye060.utils.SPUtiles;
@@ -46,19 +47,18 @@ import java.util.List;
  * @date: 2023/7/3 16:20
  * @des:
  */
-public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSettingsBinding> {
+public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSettingsMk03ye060Binding> {
     private boolean meteringReportSuc;
     private boolean loadDetectionNotifySuc;
     private boolean powerReportIntervalSuc;
-
     private MokoDevice mMokoDevice;
     private MQTTConfig appMqttConfig;
     private String mAppTopic;
     public Handler mHandler;
 
     @Override
-    protected ActivityMeteringSettingsBinding getViewBinding() {
-        return ActivityMeteringSettingsBinding.inflate(getLayoutInflater());
+    protected ActivityMeteringSettingsMk03ye060Binding getViewBinding() {
+        return ActivityMeteringSettingsMk03ye060Binding.inflate(getLayoutInflater());
     }
 
     @Override
@@ -66,14 +66,12 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         mMokoDevice = (MokoDevice) getIntent().getSerializableExtra(AppConstants.EXTRA_KEY_DEVICE);
         if (null == mMokoDevice) {
             showLoadingProgressDialog();
-            mBind.tvTitle.postDelayed(() -> {
-                List<OrderTask> orderTasks = new ArrayList<>(4);
-                orderTasks.add(OrderTaskAssembler.getMeteringReportEnable());
-                orderTasks.add(OrderTaskAssembler.getLoadDetectionNotifyEnable());
-                orderTasks.add(OrderTaskAssembler.getPowerReportInterval());
-                orderTasks.add(OrderTaskAssembler.getEnergyReportInterval());
-                MokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[0]));
-            }, 500);
+            List<OrderTask> orderTasks = new ArrayList<>(4);
+            orderTasks.add(OrderTaskAssembler.getMeteringReportEnable());
+            orderTasks.add(OrderTaskAssembler.getLoadDetectionNotifyEnable());
+            orderTasks.add(OrderTaskAssembler.getPowerReportInterval());
+            orderTasks.add(OrderTaskAssembler.getEnergyReportInterval());
+            MokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[0]));
         } else {
             String mqttConfigAppStr = SPUtiles.getStringValue(this, AppConstants.SP_KEY_MQTT_CONFIG_APP, "");
             appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
@@ -204,17 +202,15 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onMQTTMessageArrivedEvent(MQTTMessageArrivedEvent event) {
         // 更新所有设备的网络状态
-        final String topic = event.getTopic();
         final String message = event.getMessage();
-        if (TextUtils.isEmpty(message))
-            return;
+        if (TextUtils.isEmpty(message)) return;
         int msg_id;
         try {
             JsonObject object = new Gson().fromJson(message, JsonObject.class);
             JsonElement element = object.get("msg_id");
             msg_id = element.getAsInt();
         } catch (Exception e) {
-            e.printStackTrace();
+            XLog.e(e);
             return;
         }
         if (msg_id == MQTTConstants.READ_MSG_ID_LOAD_CHANGE_ENABLE || msg_id == MQTTConstants.NOTIFY_MSG_ID_LOAD_CHANGE_ENABLE) {
@@ -251,9 +247,9 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         }
 
         if (msg_id == MQTTConstants.CONFIG_MSG_ID_POWER_METERING_ENABLE) {
-            Type type = new TypeToken<MsgConfigResult>() {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
-            MsgConfigResult result = new Gson().fromJson(message, type);
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             if (!mBind.cbMetering.isChecked()) {
                 dismissLoadingProgressDialog();
@@ -271,9 +267,9 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
             }
         }
         if (msg_id == MQTTConstants.CONFIG_MSG_ID_LOAD_CHANGE_ENABLE) {
-            Type type = new TypeToken<MsgConfigResult>() {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
-            MsgConfigResult result = new Gson().fromJson(message, type);
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             if (result.result_code == 0) {
                 setPowerEnergyReportInterval(MQTTConstants.CONFIG_MSG_ID_POWER_REPORT_INTERVAL, Integer.parseInt(mBind.etPowerInterval.getText().toString()));
@@ -284,9 +280,9 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
             }
         }
         if (msg_id == MQTTConstants.CONFIG_MSG_ID_POWER_REPORT_INTERVAL) {
-            Type type = new TypeToken<MsgConfigResult>() {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
-            MsgConfigResult result = new Gson().fromJson(message, type);
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             if (result.result_code == 0) {
                 setPowerEnergyReportInterval(MQTTConstants.CONFIG_MSG_ID_ENERGY_REPORT_INTERVAL, Integer.parseInt(mBind.etEnergyInterval.getText().toString()));
@@ -297,9 +293,9 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
             }
         }
         if (msg_id == MQTTConstants.CONFIG_MSG_ID_ENERGY_REPORT_INTERVAL) {
-            Type type = new TypeToken<MsgConfigResult>() {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
-            MsgConfigResult result = new Gson().fromJson(message, type);
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             ToastUtils.showToast(this, result.result_code == 0 ? "Set up succeed" : "Set up failed");
             dismissLoadingProgressDialog();
@@ -314,7 +310,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 
@@ -324,7 +320,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 
@@ -334,7 +330,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 
@@ -349,7 +345,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 
@@ -402,7 +398,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 

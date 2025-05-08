@@ -30,19 +30,17 @@ public abstract class BaseActivity<VM extends ViewBinding> extends FragmentActiv
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (savedInstanceState != null) {
-            Intent intent = new Intent(this, GuideActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            return;
-        }
         mBind = getViewBinding();
         setContentView(mBind.getRoot());
+        if (registerEvent()) EventBus.getDefault().register(this);
         onCreate();
-        EventBus.getDefault().register(this);
     }
 
     protected void onCreate() {
+    }
+
+    protected boolean registerEvent() {
+        return true;
     }
 
     protected abstract VM getViewBinding();
@@ -50,14 +48,8 @@ public abstract class BaseActivity<VM extends ViewBinding> extends FragmentActiv
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        EventBus.getDefault().unregister(this);
-    }
-
-    @Override
-    public void onConfigurationChanged(Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
-        XLog.i("onConfigurationChanged...");
-        finish();
+        if (EventBus.getDefault().isRegistered(this))
+            EventBus.getDefault().unregister(this);
     }
 
     // 记录上次页面控件点击时间,屏蔽无效点击事件
@@ -75,15 +67,21 @@ public abstract class BaseActivity<VM extends ViewBinding> extends FragmentActiv
 
     private LoadingDialog mLoadingDialog;
 
-    public void showLoadingProgressDialog() {
+    protected void showLoadingProgressDialog() {
+        if (null != mLoadingDialog && mLoadingDialog.isAdded() && !mLoadingDialog.isDetached()) {
+            mLoadingDialog.dismissAllowingStateLoss();
+        }
+        mLoadingDialog = null;
         mLoadingDialog = new LoadingDialog();
-        mLoadingDialog.show(getSupportFragmentManager());
-
+        if (!mLoadingDialog.isAdded())
+            mLoadingDialog.show(getSupportFragmentManager());
     }
 
-    public void dismissLoadingProgressDialog() {
-        if (mLoadingDialog != null)
+    protected void dismissLoadingProgressDialog() {
+        if (mLoadingDialog != null && mLoadingDialog.isAdded() && !mLoadingDialog.isDetached()) {
             mLoadingDialog.dismissAllowingStateLoss();
+            mLoadingDialog = null;
+        }
     }
 
     public LoadingMessageDialog mLoadingMessageDialog;

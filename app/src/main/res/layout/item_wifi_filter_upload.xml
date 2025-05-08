@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tvContent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="1dp"
+    android:background="@color/white_ffffff"
+    android:gravity="center_vertical"
+    android:minHeight="30dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:textColor="@color/black_333333"
+    android:textSize="15sp"
+    tools:text="SSID：MKtest13，BSSID：1A342C5F2341，RSSI：-30，channel：30">
+
+
+</TextView>

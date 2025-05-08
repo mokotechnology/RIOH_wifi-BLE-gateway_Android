@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.text.TextUtils;
 import android.view.View;
 
+import com.elvishew.xlog.XLog;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,8 +14,8 @@ import com.google.gson.reflect.TypeToken;
 import com.moko.mk03ye060.AppConstants;
 import com.moko.mk03ye060.R;
 import com.moko.mk03ye060.base.BaseActivity;
-import com.moko.mk03ye060.databinding.ActivityPowerMeteringBinding;
-import com.moko.mk03ye060.dialog.AlertMessage03Dialog;
+import com.moko.mk03ye060.databinding.ActivityPowerMeteringMk03ye060Binding;
+import com.moko.mk03ye060.dialog.AlertMessageDialog;
 import com.moko.mk03ye060.entity.MQTTConfig;
 import com.moko.mk03ye060.entity.MokoDevice;
 import com.moko.mk03ye060.utils.SPUtiles;
@@ -36,7 +37,7 @@ import java.lang.reflect.Type;
  * @date: 2023/7/5 11:33
  * @des:
  */
-public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBinding> {
+public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringMk03ye060Binding> {
     private MokoDevice mMokoDevice;
     private MQTTConfig appMqttConfig;
     private String mAppTopic;
@@ -44,8 +45,8 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
     private boolean isMeteringSwitch;
 
     @Override
-    protected ActivityPowerMeteringBinding getViewBinding() {
-        return ActivityPowerMeteringBinding.inflate(getLayoutInflater());
+    protected ActivityPowerMeteringMk03ye060Binding getViewBinding() {
+        return ActivityPowerMeteringMk03ye060Binding.inflate(getLayoutInflater());
     }
 
     @Override
@@ -76,7 +77,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
     }
 
     private void resetEnergyData() {
-        AlertMessage03Dialog dialog = new AlertMessage03Dialog();
+        AlertMessageDialog dialog = new AlertMessageDialog();
         dialog.setMessage("After reset, energy data will be deleted, please confirm again whether to reset it？");
         dialog.setTitle("Reset Energy Data");
         dialog.setOnAlertConfirmListener(() -> {
@@ -88,7 +89,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
             try {
                 MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
             } catch (MqttException e) {
-                e.printStackTrace();
+                XLog.e(e);
             }
         });
         dialog.show(getSupportFragmentManager());
@@ -98,15 +99,14 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
     public void onMQTTMessageArrivedEvent(MQTTMessageArrivedEvent event) {
         // 更新所有设备的网络状态
         final String message = event.getMessage();
-        if (TextUtils.isEmpty(message))
-            return;
+        if (TextUtils.isEmpty(message)) return;
         int msg_id;
         try {
             JsonObject object = new Gson().fromJson(message, JsonObject.class);
             JsonElement element = object.get("msg_id");
             msg_id = element.getAsInt();
         } catch (Exception e) {
-            e.printStackTrace();
+            XLog.e(e);
             return;
         }
         if (msg_id == MQTTConstants.READ_MSG_ID_POWER_METERING_ENABLE) {
@@ -151,9 +151,9 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
         }
 
         if (msg_id == MQTTConstants.CONFIG_MSG_ID_RESET_ENERGY_DATA) {
-            Type type = new TypeToken<MsgConfigResult>() {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
-            MsgConfigResult result = new Gson().fromJson(message, type);
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             if (result.result_code == 0) {
                 getPowerMeteringData();
@@ -178,7 +178,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 
@@ -188,7 +188,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 
@@ -198,7 +198,7 @@ public class PowerMeteringActivity extends BaseActivity<ActivityPowerMeteringBin
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {
-            e.printStackTrace();
+            XLog.e(e);
         }
     }
 

@@ -10,20 +10,19 @@ import com.moko.mk03ye060.base.BaseActivity;
 import com.moko.mk03ye060.databinding.ActivityAboutBinding;
 import com.moko.mk03ye060.utils.ToastUtils;
 import com.moko.mk03ye060.utils.Utils;
-import com.moko.support.mk03ye060.event.MQTTConnectionCompleteEvent;
-
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
 
 import java.io.File;
 import java.util.Calendar;
 
 public class AboutActivity extends BaseActivity<ActivityAboutBinding> {
-
-
     @Override
     protected void onCreate() {
         mBind.tvSoftVersion.setText(getString(R.string.version_info, Utils.getVersionInfo(this)));
+    }
+
+    @Override
+    protected boolean registerEvent() {
+        return false;
     }
 
     @Override
@@ -41,16 +40,11 @@ public class AboutActivity extends BaseActivity<ActivityAboutBinding> {
         finish();
     }
 
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onMQTTConnectionCompleteEvent(MQTTConnectionCompleteEvent event) {
-    }
-
     public void onFeedbackLog(View view) {
-        if (isWindowLocked())
-            return;
-        File trackerLog = new File(RemoteMainWithMeteringActivity.PATH_LOGCAT + File.separator + "MKRemoteGW03.txt");
-        File trackerLogBak = new File(RemoteMainWithMeteringActivity.PATH_LOGCAT + File.separator + "MKRemoteGW03.txt.bak");
-        File trackerCrashLog = new File(RemoteMainWithMeteringActivity.PATH_LOGCAT + File.separator + "crash_log.txt");
+        if (isWindowLocked()) return;
+        File trackerLog = new File(MainActivity.PATH_LOGCAT + File.separator + "MKRemoteGW03.txt");
+        File trackerLogBak = new File(MainActivity.PATH_LOGCAT + File.separator + "MKRemoteGW03.txt.bak");
+        File trackerCrashLog = new File(MainActivity.PATH_LOGCAT + File.separator + "crash_log.txt");
         if (!trackerLog.exists() || !trackerLog.canRead()) {
             ToastUtils.showToast(this, "File is not exists!");
             return;

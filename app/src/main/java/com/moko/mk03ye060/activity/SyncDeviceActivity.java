@@ -16,7 +16,7 @@ import com.moko.mk03ye060.R;
 import com.moko.mk03ye060.adapter.SyncDeviceAdapter;
 import com.moko.mk03ye060.base.BaseActivity;
 import com.moko.mk03ye060.databinding.ActivityDevicesBinding;
-import com.moko.mk03ye060.db.DBTools03;
+import com.moko.mk03ye060.db.DBTools;
 import com.moko.mk03ye060.dialog.LogoutDialog;
 import com.moko.mk03ye060.entity.MokoDevice;
 import com.moko.mk03ye060.net.Urls;
@@ -36,14 +36,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import okhttp3.RequestBody;
 
 public class SyncDeviceActivity extends BaseActivity<ActivityDevicesBinding> implements BaseQuickAdapter.OnItemClickListener {
-
     private ArrayList<MokoDevice> devices;
     private SyncDeviceAdapter adapter;
     public Handler mHandler;
 
     @Override
     protected void onCreate() {
-        devices = DBTools03.getInstance(this).selectAllDevice();
+        devices = DBTools.getInstance(this).selectAllDevice();
         adapter = new SyncDeviceAdapter();
         adapter.openLoadAnimation();
         adapter.replaceData(devices);
@@ -58,14 +57,13 @@ public class SyncDeviceActivity extends BaseActivity<ActivityDevicesBinding> imp
         return ActivityDevicesBinding.inflate(getLayoutInflater());
     }
 
-
     public void onSyncDevices(View view) {
         if (isWindowLocked()) return;
         if (devices.isEmpty()) {
             ToastUtils.showToast(this, "Add devices first");
             return;
         }
-        List<SyncDevice> syncDevices = new ArrayList();
+        List<SyncDevice> syncDevices = new ArrayList<>();
         List<MokoDevice> deviceList = adapter.getData();
         for (MokoDevice device : deviceList) {
             if (device.isSelected) {
@@ -86,7 +84,7 @@ public class SyncDeviceActivity extends BaseActivity<ActivityDevicesBinding> imp
         RequestBody body = RequestBody.create(Urls.JSON, new Gson().toJson(syncDevices));
         OkGo.<String>post(Urls.syncGatewayApi(getApplicationContext()))
                 .upRequestBody(body)
-                .headers("Authorization", RemoteMainWithMeteringActivity.mAccessToken)
+                .headers("Authorization", MainActivity.mAccessToken)
                 .execute(new StringCallback() {
 
                     @Override

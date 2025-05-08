@@ -7,7 +7,7 @@ public enum OrderServices {
     SERVICE_CUSTOM(UUID.fromString("0000AA00-0000-1000-8000-00805F9B34FB")),
     SERVICE_ADV(UUID.fromString("0000AA0E-0000-1000-8000-00805F9B34FB")),
     ;
-    private UUID uuid;
+    private final UUID uuid;
 
     OrderServices(UUID uuid) {
         this.uuid = uuid;

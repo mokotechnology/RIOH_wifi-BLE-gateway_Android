@@ -6,6 +6,8 @@ import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothGattService;
 import android.content.Context;
 
+import androidx.annotation.NonNull;
+
 import com.elvishew.xlog.XLog;
 import com.moko.ble.lib.MokoBleManager;
 import com.moko.ble.lib.callback.MokoResponseCallback;
@@ -13,10 +15,7 @@ import com.moko.ble.lib.utils.MokoUtils;
 import com.moko.support.mk03ye060.entity.OrderCHAR;
 import com.moko.support.mk03ye060.entity.OrderServices;
 
-import androidx.annotation.NonNull;
-
 final class MokoBleConfig extends MokoBleManager {
-
     private MokoResponseCallback mMokoResponseCallback;
     private BluetoothGattCharacteristic passwordCharacteristic;
     private BluetoothGattCharacteristic disconnectedCharacteristic;
@@ -46,12 +45,11 @@ final class MokoBleConfig extends MokoBleManager {
 
     @Override
     public void init() {
-        enablePasswordNotify();
-        enableDisconnectedNotify();
-        enableParamNotify();
         requestMtu(247).with(((device, mtu) -> {
-        })).then((device -> {
-            mMokoResponseCallback.onServicesDiscovered(gatt);
+        })).done((device -> {
+            enablePasswordNotify();
+            enableParamNotify();
+            enableDisconnectedNotify();
         })).enqueue();
     }
 
@@ -115,7 +113,7 @@ final class MokoBleConfig extends MokoBleManager {
             XLog.e("device to app : " + MokoUtils.bytesToHexString(value));
             mMokoResponseCallback.onCharacteristicChanged(disconnectedCharacteristic, value);
         });
-        enableNotifications(disconnectedCharacteristic).enqueue();
+        enableNotifications(disconnectedCharacteristic).done(device -> mMokoResponseCallback.onServicesDiscovered(gatt)).enqueue();
     }
 
     public void enableParamNotify() {

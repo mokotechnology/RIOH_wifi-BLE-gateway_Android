@@ -13,6 +13,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.List;
 import java.util.TimeZone;
 
 import androidx.annotation.IntRange;
@@ -30,101 +31,21 @@ public class ParamsTask extends OrderTask {
     }
 
     public void setData(ParamsKeyEnum key) {
-        switch (key) {
-            case KEY_PASSWORD:
-            case KEY_RESET_PARAMS_TYPE:
-            case KEY_DEVICE_NAME:
-            case KEY_PRODUCT_MODEL:
-            case KEY_HARDWARE_VERSION:
-            case KEY_MANUFACTURER:
-            case KEY_BLE_MAC:
-            case KEY_WIFI_MAC:
-                // ====TEST
-            case KEY_PRODUCT_TEST_BUTTON_STATE:
-            case KEY_PRODUCT_TEST_DEVICE_STATE:
-                // ====
-            case KEY_INDICATOR_SWITCH:
-            case KEY_NTP_ENABLE:
-            case KEY_NTP_URL:
-            case KEY_NTP_TIME_ZONE:
-                // MQTT
-            case KEY_MQTT_HOST:
-            case KEY_MQTT_PORT:
-            case KEY_MQTT_CLIENT_ID:
-            case KEY_MQTT_CLEAN_SESSION:
-            case KEY_MQTT_KEEP_ALIVE:
-            case KEY_MQTT_QOS:
-            case KEY_MQTT_SUBSCRIBE_TOPIC:
-            case KEY_MQTT_PUBLISH_TOPIC:
-            case KEY_MQTT_LWT_ENABLE:
-            case KEY_MQTT_LWT_QOS:
-            case KEY_MQTT_LWT_RETAIN:
-            case KEY_MQTT_LWT_TOPIC:
-            case KEY_MQTT_LWT_PAYLOAD:
-            case KEY_MQTT_CONNECT_MODE:
-                // WIFI
-            case KEY_WIFI_SECURITY_TYPE:
-            case KEY_WIFI_SSID:
-            case KEY_WIFI_PASSWORD:
-            case KEY_WIFI_EAP_TYPE:
-            case KEY_WIFI_EAP_USERNAME:
-            case KEY_WIFI_EAP_PASSWORD:
-            case KEY_WIFI_EAP_DOMAIN_ID:
-            case KEY_WIFI_EAP_VERIFY_SERVICE_ENABLE:
-            case KEY_NETWORK_DHCP:
-            case KEY_NETWORK_IP_INFO:
-                // OTHER
-            case KEY_FILTER_RSSI:
-            case KEY_FILTER_RELATIONSHIP:
-            case KEY_FILTER_MAC_PRECISE:
-            case KEY_FILTER_MAC_REVERSE:
-            case KEY_FILTER_MAC_RULES:
-            case KEY_FILTER_NAME_PRECISE:
-            case KEY_FILTER_NAME_REVERSE:
-            case KEY_COUNTRY_BRAND:
-            case KEY_I_BEACON_SWITCH:
-            case KEY_I_BEACON_MAJOR:
-            case KEY_I_BEACON_MINOR:
-            case KEY_I_BEACON_UUID:
-            case KEY_I_BEACON_AD_INTERVAL:
-            case KEY_I_BEACON_TX_POWER:
-            case KEY_METERING_REPORT_ENABLE:
-            case KEY_POWER_REPORT_INTERVAL:
-            case KEY_ENERGY_REPORT_INTERVAL:
-            case KEY_LOAD_DETECTION_NOTIFY_ENABLE:
-                createGetConfigData(key.getParamsKey());
-                break;
-        }
+        response.responseValue =data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x00,
+                (byte) key.getParamsKey(),
+                (byte) 0x00
+        };
     }
 
     public void setData(ParamsLongKeyEnum key) {
-        switch (key) {
-            case KEY_MQTT_USERNAME:
-            case KEY_MQTT_PASSWORD:
-            case KEY_FILTER_NAME_RULES:
-                createGetLongConfigData(key.getParamsKey());
-                break;
-        }
-    }
-
-    private void createGetLongConfigData(int paramsKey) {
-        data = new byte[]{
+        response.responseValue = data = new byte[]{
                 (byte) 0xEE,
                 (byte) 0x00,
-                (byte) paramsKey,
+                (byte) key.getParamsKey(),
                 (byte) 0x00
         };
-        response.responseValue = data;
-    }
-
-    private void createGetConfigData(int configKey) {
-        data = new byte[]{
-                (byte) 0xED,
-                (byte) 0x00,
-                (byte) configKey,
-                (byte) 0x00
-        };
-        response.responseValue = data;
     }
 
     public void reboot() {
@@ -155,9 +76,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_PASSWORD.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, length);
         response.responseValue = data;
     }
 
@@ -180,9 +99,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_DEVICE_NAME.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, length);
         response.responseValue = data;
     }
 
@@ -194,9 +111,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_PRODUCT_MODEL.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, length);
         response.responseValue = data;
     }
 
@@ -208,9 +123,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_HARDWARE_VERSION.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, length);
         response.responseValue = data;
     }
 
@@ -222,9 +135,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MANUFACTURER.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, length);
         response.responseValue = data;
     }
 
@@ -281,7 +192,6 @@ public class ParamsTask extends OrderTask {
         response.responseValue = data;
     }
 
-
     public void setNtpUrl(String url) {
         byte[] dataBytes = url.getBytes();
         int length = dataBytes.length;
@@ -290,9 +200,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_NTP_URL.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, length);
         response.responseValue = data;
     }
 
@@ -315,9 +223,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MQTT_HOST.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -342,9 +248,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MQTT_CLIENT_ID.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -389,9 +293,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MQTT_SUBSCRIBE_TOPIC.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -403,9 +305,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MQTT_PUBLISH_TOPIC.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -450,9 +350,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MQTT_LWT_TOPIC.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -464,9 +362,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_MQTT_LWT_PAYLOAD.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -501,9 +397,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_WIFI_SSID.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -515,9 +409,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_WIFI_PASSWORD.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -550,9 +442,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_WIFI_EAP_USERNAME.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -564,9 +454,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_WIFI_EAP_PASSWORD.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -578,9 +466,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_WIFI_EAP_DOMAIN_ID.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < dataBytes.length; i++) {
-            data[i + 4] = dataBytes[i];
-        }
+        System.arraycopy(dataBytes, 0, data, 4, dataBytes.length);
         response.responseValue = data;
     }
 
@@ -616,31 +502,31 @@ public class ParamsTask extends OrderTask {
                 (byte) 0x01,
                 (byte) ParamsKeyEnum.KEY_NETWORK_IP_INFO.getParamsKey(),
                 (byte) 0x10,
-                (byte) ipBytes[0],
-                (byte) ipBytes[1],
-                (byte) ipBytes[2],
-                (byte) ipBytes[3],
-                (byte) sbNetworkMaskBytes[0],
-                (byte) sbNetworkMaskBytes[1],
-                (byte) sbNetworkMaskBytes[2],
-                (byte) sbNetworkMaskBytes[3],
-                (byte) gatewayBytes[0],
-                (byte) gatewayBytes[1],
-                (byte) gatewayBytes[2],
-                (byte) gatewayBytes[3],
-                (byte) dnsBytes[0],
-                (byte) dnsBytes[1],
-                (byte) dnsBytes[2],
-                (byte) dnsBytes[3],
+                ipBytes[0],
+                ipBytes[1],
+                ipBytes[2],
+                ipBytes[3],
+                sbNetworkMaskBytes[0],
+                sbNetworkMaskBytes[1],
+                sbNetworkMaskBytes[2],
+                sbNetworkMaskBytes[3],
+                gatewayBytes[0],
+                gatewayBytes[1],
+                gatewayBytes[2],
+                gatewayBytes[3],
+                dnsBytes[0],
+                dnsBytes[1],
+                dnsBytes[2],
+                dnsBytes[3],
         };
         response.responseValue = data;
     }
 
-    public void setFilterRSSI(@IntRange(from = -127, to = 0) int rssi) {
+    public void setFilterRSSI(@IntRange(from = -127, to = 0) int rssi, ParamsKeyEnum key) {
         data = new byte[]{
                 (byte) 0xED,
                 (byte) 0x01,
-                (byte) ParamsKeyEnum.KEY_FILTER_RSSI.getParamsKey(),
+                (byte) key.getParamsKey(),
                 (byte) 0x01,
                 (byte) rssi
         };
@@ -658,34 +544,34 @@ public class ParamsTask extends OrderTask {
         response.responseValue = data;
     }
 
-    public void setFilterMacPrecise(@IntRange(from = 0, to = 1) int enable) {
+    public void setFilterMacPrecise(@IntRange(from = 0, to = 1) int enable, ParamsKeyEnum key) {
         data = new byte[]{
                 (byte) 0xED,
                 (byte) 0x01,
-                (byte) ParamsKeyEnum.KEY_FILTER_MAC_PRECISE.getParamsKey(),
+                (byte) key.getParamsKey(),
                 (byte) 0x01,
                 (byte) enable
         };
         response.responseValue = data;
     }
 
-    public void setFilterMacReverse(@IntRange(from = 0, to = 1) int enable) {
+    public void setFilterMacReverse(@IntRange(from = 0, to = 1) int enable, ParamsKeyEnum key) {
         data = new byte[]{
                 (byte) 0xED,
                 (byte) 0x01,
-                (byte) ParamsKeyEnum.KEY_FILTER_MAC_REVERSE.getParamsKey(),
+                (byte) key.getParamsKey(),
                 (byte) 0x01,
                 (byte) enable
         };
         response.responseValue = data;
     }
 
-    public void setFilterMacRules(ArrayList<String> filterMacRules) {
-        if (filterMacRules == null || filterMacRules.size() == 0) {
+    public void setFilterMacRules(List<String> filterMacRules, ParamsKeyEnum key) {
+        if (filterMacRules == null || filterMacRules.isEmpty()) {
             data = new byte[]{
                     (byte) 0xED,
                     (byte) 0x01,
-                    (byte) ParamsKeyEnum.KEY_FILTER_MAC_RULES.getParamsKey(),
+                    (byte) key.getParamsKey(),
                     (byte) 0x00
             };
         } else {
@@ -697,7 +583,7 @@ public class ParamsTask extends OrderTask {
             data = new byte[4 + length];
             data[0] = (byte) 0xED;
             data[1] = (byte) 0x01;
-            data[2] = (byte) ParamsKeyEnum.KEY_FILTER_MAC_RULES.getParamsKey();
+            data[2] = (byte) key.getParamsKey();
             data[3] = (byte) length;
             int index = 0;
             for (int i = 0, size = filterMacRules.size(); i < size; i++) {
@@ -748,7 +634,7 @@ public class ParamsTask extends OrderTask {
         }
         remainPack = packetCount - 1;
         packetIndex = 0;
-        delayTime = DEFAULT_DELAY_TIME + 500 * packetCount;
+        delayTime = DEFAULT_DELAY_TIME + 500L * packetCount;
         if (packetCount > 1) {
             data = new byte[DATA_LENGTH_MAX + 6];
             data[0] = (byte) 0xEE;
@@ -773,7 +659,6 @@ public class ParamsTask extends OrderTask {
             }
         }
     }
-
 
     public void setFilterNameRules(ArrayList<String> filterNameRules) {
         int length = 0;
@@ -805,7 +690,7 @@ public class ParamsTask extends OrderTask {
         }
         remainPack = packetCount - 1;
         packetIndex = 0;
-        delayTime = DEFAULT_DELAY_TIME + 500 * packetCount;
+        delayTime = DEFAULT_DELAY_TIME + 500L * packetCount;
         if (packetCount > 1) {
             data = new byte[DATA_LENGTH_MAX + 6];
             data[0] = (byte) 0xEE;
@@ -845,7 +730,7 @@ public class ParamsTask extends OrderTask {
         }
         remainPack = packetCount - 1;
         packetIndex = 0;
-        delayTime = DEFAULT_DELAY_TIME + 500 * packetCount;
+        delayTime = DEFAULT_DELAY_TIME + 500L * packetCount;
         if (packetCount > 1) {
             data = new byte[DATA_LENGTH_MAX + 6];
             data[0] = (byte) 0xEE;
@@ -1016,9 +901,7 @@ public class ParamsTask extends OrderTask {
         data[1] = (byte) 0x01;
         data[2] = (byte) ParamsKeyEnum.KEY_I_BEACON_UUID.getParamsKey();
         data[3] = (byte) length;
-        for (int i = 0; i < uuidBytes.length; i++) {
-            data[i + 4] = uuidBytes[i];
-        }
+        System.arraycopy(uuidBytes, 0, data, 4, uuidBytes.length);
         response.responseValue = data;
     }
 
@@ -1039,6 +922,16 @@ public class ParamsTask extends OrderTask {
                 (byte) ParamsKeyEnum.KEY_I_BEACON_TX_POWER.getParamsKey(),
                 (byte) 0x01,
                 (byte) txPower
+        };
+    }
+
+    public void setIBeaconRssi1M(@IntRange(from = -100, to = 0) int rssi1M) {
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) ParamsKeyEnum.KEY_I_BEACON_RSSI1M.getParamsKey(),
+                (byte) 0x01,
+                (byte) rssi1M
         };
     }
 

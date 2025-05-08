@@ -23,10 +23,9 @@ import java.io.StringWriter;
 import java.io.Writer;
 
 public class BaseApplication extends Application {
-
-    private static final String TAG = "MKRemoteGW03";
-    private static final String LOG_FILE = "MKRemoteGW03.txt";
-    private static final String LOG_FOLDER = "MKRemoteGW03";
+    private static final String TAG = "MK03YE060";
+    private static final String LOG_FILE = "MK03YE060.txt";
+    private static final String LOG_FOLDER = "MK03YE060";
     private static String PATH_LOGCAT;
 
     @Override

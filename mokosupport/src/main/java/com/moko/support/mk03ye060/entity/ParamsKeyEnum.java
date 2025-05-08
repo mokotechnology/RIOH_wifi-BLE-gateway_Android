@@ -1,9 +1,6 @@
 package com.moko.support.mk03ye060.entity;
 
-
-import java.io.Serializable;
-
-public enum ParamsKeyEnum implements Serializable {
+public enum ParamsKeyEnum  {
     // DEVICE
     KEY_REBOOT(0x01),
     KEY_EXIT_CONFIG_MODE(0x02),
@@ -55,6 +52,15 @@ public enum ParamsKeyEnum implements Serializable {
     KEY_NETWORK_DHCP(0x4B),
     KEY_NETWORK_IP_INFO(0x4C),
     KEY_COUNTRY_BRAND(0X4D),
+
+
+    KEY_WIFI_FILTER_RSSI(0x50),
+    KEY_WIFI_FILTER_MAC_PRECISE(0x51),
+    KEY_WIFI_FILTER_MAC_REVERSE(0x52),
+    KEY_WIFI_FILTER_MAC_RULES(0x53),
+
+
+
     // OTHER
     KEY_FILTER_RSSI(0x60),
     KEY_FILTER_RELATIONSHIP(0x61),
@@ -71,6 +77,7 @@ public enum ParamsKeyEnum implements Serializable {
     KEY_I_BEACON_UUID(0x73),
     KEY_I_BEACON_AD_INTERVAL(0x74),
     KEY_I_BEACON_TX_POWER(0x75),
+    KEY_I_BEACON_RSSI1M(0x76),
 
     //计量部分参数
     KEY_METERING_REPORT_ENABLE(0x80),
