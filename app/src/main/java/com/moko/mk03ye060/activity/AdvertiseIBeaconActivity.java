@@ -164,6 +164,7 @@ public class AdvertiseIBeaconActivity extends BaseActivity<ActivityAdvertiseIbea
             mBind.tvTxPowerVal.setText(txPowerArr[mSelected]);
             int rssi1M = result.data.get("rssi_1m").getAsInt();
             mBind.sbRssiFilter.setProgress(rssi1M + 100);
+            mBind.tvRssiFilterValue.setText(rssi1M + "dBm");
         } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_BEACON_PARAMS) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
@@ -307,6 +308,7 @@ public class AdvertiseIBeaconActivity extends BaseActivity<ActivityAdvertiseIbea
                                 case KEY_I_BEACON_RSSI1M:
                                     int progress = value[4] + 100;
                                     mBind.sbRssiFilter.setProgress(progress);
+                                    mBind.tvRssiFilterValue.setText(value[4] + "dBm");
                                     break;
                             }
                         }

@@ -118,12 +118,12 @@
             android:layout_height="match_parent"
             android:layout_weight="1.0"
             android:gravity="center_vertical"
-            android:text="@string/device_info_firmware_version"
+            android:text="@string/device_info_hardware_version"
             android:textColor="@color/black_333333"
             android:textSize="15sp" />
 
         <TextView
-            android:id="@+id/tv_device_firmware_version"
+            android:id="@+id/tv_device_hardware_version"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
@@ -166,16 +166,17 @@
         android:paddingRight="12dp">
 
         <TextView
+            android:id="@+id/tvFirmware"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1.0"
             android:gravity="center_vertical"
-            android:text="@string/device_info_hardware_version"
+            android:text="@string/device_info_firmware_version"
             android:textColor="@color/black_333333"
             android:textSize="15sp" />
 
         <TextView
-            android:id="@+id/tv_device_hardware_version"
+            android:id="@+id/tv_device_firmware_version"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
@@ -196,7 +197,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1.0"
             android:gravity="center_vertical"
-            android:text="@string/device_info_sta_mac"
+            android:text="WIFI MAC Address"
             android:textColor="@color/black_333333"
             android:textSize="15sp" />
 
@@ -223,7 +224,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1.0"
             android:gravity="center_vertical"
-            android:text="BT Firmware Version"
+            android:text="BLE Firmware Version"
             android:textColor="@color/black_333333"
             android:textSize="15sp" />
 

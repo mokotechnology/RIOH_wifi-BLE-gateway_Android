@@ -36,6 +36,7 @@ public class DeviceInfoActivity extends BaseActivity<ActivityDeviceInfoMk03ye060
 
     @Override
     protected void onCreate() {
+        mBind.tvFirmware.setText("WIFI Firmware Version");
         mMokoDevice = (MokoDevice) getIntent().getSerializableExtra(AppConstants.EXTRA_KEY_DEVICE);
         String mqttConfigAppStr = SPUtiles.getStringValue(this, AppConstants.SP_KEY_MQTT_CONFIG_APP, "");
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
