@@ -112,8 +112,7 @@ public class SSLFragment extends Fragment {
 
     public void setConnectMode(int connectMode) {
         this.connectMode = connectMode;
-        if (mBind == null)
-            return;
+        if (mBind == null) return;
         mBind.clCertificate.setVisibility(connectMode > 0 ? View.VISIBLE : View.GONE);
         if (connectMode > 0) {
             selected = connectMode - 1;

@@ -72,8 +72,8 @@ public class SetAppMQTTActivity extends BaseActivity<ActivityMqttAppMk03ye060Bin
             UUID uuid = UUID.randomUUID();
             String clintIdStr = String.format("MK_%s", uuid.toString().substring(0, 8).toUpperCase());
             mqttConfig = new MQTTConfig();
-            mqttConfig.host = "47.104.81.55";
-            mqttConfig.port = "1883";
+            mqttConfig.host = "mqtt.iotcare.io";
+            mqttConfig.port = "8883";
             mqttConfig.clientId = clintIdStr;
         } else {
             Gson gson = new Gson();

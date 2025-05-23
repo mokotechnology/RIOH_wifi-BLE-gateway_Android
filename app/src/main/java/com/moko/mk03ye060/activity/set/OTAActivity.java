@@ -161,7 +161,7 @@ public class OTAActivity extends BaseActivity<ActivityOtaMk03ye060Binding> {
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 50 * 1000);
+        }, 100 * 1000);
         showLoadingProgressDialog();
         getDeviceStatus();
     }

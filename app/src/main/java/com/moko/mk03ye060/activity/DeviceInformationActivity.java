@@ -25,6 +25,7 @@ import java.util.List;
 public class DeviceInformationActivity extends BaseActivity<ActivityDeviceInfoMk03ye060Binding> {
     @Override
     protected void onCreate() {
+        mBind.layoutBtFirmware.setVisibility(View.GONE);
         showLoadingProgressDialog();
         List<OrderTask> orderTasks = new ArrayList<>(8);
         orderTasks.add(OrderTaskAssembler.getDeviceName());

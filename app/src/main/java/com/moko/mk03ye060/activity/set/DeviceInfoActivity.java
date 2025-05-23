@@ -83,6 +83,7 @@ public class DeviceInfoActivity extends BaseActivity<ActivityDeviceInfoMk03ye060
             mBind.tvDeviceFirmwareVersion.setText(result.data.get("firmware_version").getAsString());
             mBind.tvDeviceStaMac.setText(result.device_info.mac.toUpperCase());
             mBind.tvDeviceBtMac.setText(result.data.get("ble_mac").getAsString().toUpperCase());
+            mBind.tvBtFirmware.setText(result.data.get("sl_ble_version").getAsString());
         }
     }
 

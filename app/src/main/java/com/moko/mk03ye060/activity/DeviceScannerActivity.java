@@ -63,7 +63,7 @@ public class DeviceScannerActivity extends BaseActivity<ActivityScannerMk03ye060
         mAdapter.setOnItemClickListener(this);
         mBind.rvDevices.setAdapter(mAdapter);
         mHandler = new Handler(Looper.getMainLooper());
-        mSavedPassword = SPUtiles.getStringValue(this, AppConstants.SP_KEY_PASSWORD, "");
+        mSavedPassword = SPUtiles.getStringValue(this, AppConstants.SP_KEY_PASSWORD, "GT68tgKm");
         if (animation == null) startScan();
         mBind.ivRefresh.setOnClickListener(v -> {
             if (isWindowLocked()) return;

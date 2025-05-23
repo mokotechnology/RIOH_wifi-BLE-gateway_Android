@@ -7,12 +7,12 @@ public class MQTTConfig implements Serializable {
     public String host = "";
     public String port = "";
     public boolean cleanSession = true;
-    public int connectMode;
+    public int connectMode = 1;
     public int qos = 0;
     public int keepAlive = 60;
     public String clientId = "";
-    public String username = "";
-    public String password = "";
+    public String username = "RiohMqttGateway";
+    public String password = "H&APTb6Lc7TtgkG@";
     public String caPath = "";
     public String clientKeyPath = "";
     public String clientCertPath = "";
