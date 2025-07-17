@@ -26,6 +26,7 @@ import com.moko.mk03ye060.AppConstants;
 import com.moko.mk03ye060.R;
 import com.moko.mk03ye060.base.BaseActivity;
 import com.moko.mk03ye060.databinding.ActivityWifiScanFilterBinding;
+import com.moko.mk03ye060.dialog.BottomDialog;
 import com.moko.mk03ye060.entity.MQTTConfig;
 import com.moko.mk03ye060.entity.MokoDevice;
 import com.moko.mk03ye060.utils.SPUtiles;
@@ -63,6 +64,8 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
     private MQTTConfig appMqttConfig;
     private String mAppTopic;
     private Handler mHandler;
+    private final String[] wifiBandArray = {"2.4GHZ & 5GHZ", "2.4GHZ Only", "5GHZ Only"};
+    private int wifiBandSelected;
 
     @Override
     protected ActivityWifiScanFilterBinding getViewBinding() {
@@ -80,7 +83,8 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
         }
         if (null == mMokoDevice) {
             showLoadingProgressDialog();
-            List<OrderTask> orderTasks = new ArrayList<>(4);
+            List<OrderTask> orderTasks = new ArrayList<>(5);
+            orderTasks.add(OrderTaskAssembler.getWifiFilterBand());
             orderTasks.add(OrderTaskAssembler.getWifiFilterRSSI());
             orderTasks.add(OrderTaskAssembler.getWifiFilterMacPrecise());
             orderTasks.add(OrderTaskAssembler.getWifiFilterMacReverse());
@@ -91,9 +95,10 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
                 dismissLoadingProgressDialog();
                 finish();
             }, 30 * 1000);
-            getWifiFilterRssi();
+            getFilterBand();
         }
         mBind.sbRssiFilter.setOnSeekBarChangeListener(this);
+        mBind.tvFilterBand.setOnClickListener(v -> onFilterBandClick());
     }
 
     @Subscribe(threadMode = ThreadMode.POSTING, priority = 100)
@@ -133,6 +138,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
                             // write
                             int result = value[4] & 0xFF;
                             switch (configKeyEnum) {
+                                case KEY_WIFI_FILTER_BAND:
                                 case KEY_WIFI_FILTER_RSSI:
                                 case KEY_WIFI_FILTER_MAC_PRECISE:
                                 case KEY_WIFI_FILTER_MAC_REVERSE:
@@ -151,6 +157,18 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
                             if (length == 0) return;
                             // read
                             switch (configKeyEnum) {
+                                case KEY_WIFI_FILTER_BAND:
+                                    int wifiScan24G = value[4] & 0x01;
+                                    int wifiScan5G = (value[4] >> 1) & 0x01;
+                                    if (wifiScan24G == 1 && wifiScan5G == 1) {
+                                        wifiBandSelected = 0;
+                                    } else if (wifiScan24G == 1 && wifiScan5G == 0) {
+                                        wifiBandSelected = 1;
+                                    } else if (wifiScan24G == 0 && wifiScan5G == 1) {
+                                        wifiBandSelected = 2;
+                                    }
+                                    mBind.tvFilterBand.setText(wifiBandArray[wifiBandSelected]);
+                                    break;
                                 case KEY_WIFI_FILTER_RSSI:
                                     final int rssi = value[4];
                                     int progress = rssi + 100;
@@ -191,13 +209,36 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
         }
     }
 
+    private void onFilterBandClick() {
+        if (isWindowLocked()) return;
+        BottomDialog dialog = new BottomDialog();
+        dialog.setDatas(new ArrayList<>(Arrays.asList(wifiBandArray)), wifiBandSelected);
+        dialog.setListener(value -> {
+            wifiBandSelected = value;
+            mBind.tvFilterBand.setText(wifiBandArray[value]);
+        });
+        dialog.show(getSupportFragmentManager());
+    }
+
     public void onSave(View view) {
         if (isWindowLocked()) return;
         if (isValid()) {
             if (null == mMokoDevice) {
                 showLoadingProgressDialog();
                 savedParamsError = false;
-                List<OrderTask> orderTasks = new ArrayList<>(4);
+                int wifi24G = 0;
+                int wifi5G = 0;
+                if (wifiBandSelected == 0) {
+                    wifi24G = 1;
+                    wifi5G = 1;
+                } else if (wifiBandSelected == 1) {
+                    wifi24G = 1;
+                } else {
+                    wifi5G = 1;
+                }
+                int result = (wifi24G == 1 ? 1 : 0) | (wifi5G == 1 ? 1 << 1 : 0);
+                List<OrderTask> orderTasks = new ArrayList<>(5);
+                orderTasks.add(OrderTaskAssembler.setFilterWifiBand(result));
                 orderTasks.add(OrderTaskAssembler.setWifiFilterRSSI(mBind.sbRssiFilter.getProgress() - 100));
                 orderTasks.add(OrderTaskAssembler.setWifiFilterMacPrecise(mBind.cbPreciseMatch.isChecked() ? 1 : 0));
                 orderTasks.add(OrderTaskAssembler.setWifiFilterMacReverse(mBind.cbReverseFilter.isChecked() ? 1 : 0));
@@ -208,7 +249,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
                     dismissLoadingProgressDialog();
                     finish();
                 }, 30 * 1000);
-                setWifiFilterRssi();
+                setFilterBand();
             }
         } else {
             ToastUtils.showToast(this, "Para error!");
@@ -267,6 +308,39 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
         }
     }
 
+    private void getFilterBand() {
+        int msgId = MQTTConstants.READ_MSG_ID_WIFI_BAND;
+        String message = assembleReadCommon(msgId, mMokoDevice.mac);
+        try {
+            MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
+        } catch (MqttException e) {
+            XLog.e(e);
+        }
+    }
+
+    private void setFilterBand() {
+        int msgId = MQTTConstants.CONFIG_MSG_ID_WIFI_BAND;
+        JsonObject jsonObject = new JsonObject();
+        int wifi24G = 0;
+        int wifi5G = 0;
+        if (wifiBandSelected == 0) {
+            wifi24G = 1;
+            wifi5G = 1;
+        } else if (wifiBandSelected == 1) {
+            wifi24G = 1;
+        } else {
+            wifi5G = 1;
+        }
+        jsonObject.addProperty("wifi_scan_2_4G", wifi24G);
+        jsonObject.addProperty("wifi_scan_5G", wifi5G);
+        String message = assembleWriteCommonData(msgId, mMokoDevice.mac, jsonObject);
+        try {
+            MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
+        } catch (MqttException e) {
+            XLog.e(e);
+        }
+    }
+
     @Override
     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
         int rssi = progress - 100;
@@ -304,7 +378,23 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
             XLog.e(e);
             return;
         }
-        if (msg_id == MQTTConstants.READ_MSG_ID_WIFI_FILTER_RSSI) {
+        if (msg_id == MQTTConstants.READ_MSG_ID_WIFI_BAND) {
+            Type type = new TypeToken<MsgReadResult<JsonObject>>() {
+            }.getType();
+            MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
+            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
+            int wifiScan24G = result.data.get("wifi_scan_2_4G").getAsInt();
+            int wifiScan5G = result.data.get("wifi_scan_5G").getAsInt();
+            if (wifiScan24G == 1 && wifiScan5G == 1) {
+                wifiBandSelected = 0;
+            } else if (wifiScan24G == 1 && wifiScan5G == 0) {
+                wifiBandSelected = 1;
+            } else if (wifiScan24G == 0 && wifiScan5G == 1) {
+                wifiBandSelected = 2;
+            }
+            mBind.tvFilterBand.setText(wifiBandArray[wifiBandSelected]);
+            getWifiFilterRssi();
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_WIFI_FILTER_RSSI) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -340,7 +430,20 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
                     index++;
                 }
             }
-        }else if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_RSSI){
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_BAND) {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
+            }.getType();
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
+            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac))
+                return;
+            if (result.result_code == 0) {
+                setWifiFilterRssi();
+            } else {
+                dismissLoadingProgressDialog();
+                mHandler.removeMessages(0);
+                ToastUtils.showToast(this, "Set up failed");
+            }
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_RSSI) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -353,7 +456,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
                 mHandler.removeMessages(0);
                 ToastUtils.showToast(this, "Set up failed");
             }
-        }else if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_MAC){
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_MAC) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -393,7 +496,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
         showLoadingProgressDialog();
         int msgId = MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_RSSI;
         JsonObject jsonObject = new JsonObject();
-        jsonObject.addProperty("rssi", mBind.sbRssiFilter.getProgress()- 100);
+        jsonObject.addProperty("rssi", mBind.sbRssiFilter.getProgress() - 100);
         String message = assembleWriteCommonData(msgId, mMokoDevice.mac, jsonObject);
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -45,8 +46,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="10dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="10dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -114,13 +115,63 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="Filter by Bands"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@color/white_ffffff"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
+
+                <TextView
+                    android:layout_width="0px"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="Scan bands"
+                    android:textColor="@color/black_333333"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvFilterBand"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/shape_radius_blue_btn_bg"
+                    android:gravity="center"
+                    android:minWidth="115dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textColor="@color/white_ffffff"
+                    android:textSize="14sp"
+                    tools:text="2.4GHZ Only" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:text="Filter by MAC address"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
             <CheckBox
                 android:id="@+id/cb_precise_match"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:background="@color/white_ffffff"
                 android:button="@null"
                 android:checked="false"
-                android:background="@color/white_ffffff"
                 android:drawableRight="@drawable/selector_cb_btn"
                 android:paddingLeft="12dp"
                 android:paddingRight="12dp"
@@ -132,10 +183,10 @@
                 android:id="@+id/cb_reverse_filter"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:layout_marginTop="1dp"
+                android:background="@color/white_ffffff"
                 android:button="@null"
                 android:checked="false"
-                android:background="@color/white_ffffff"
-                android:layout_marginTop="1dp"
                 android:drawableRight="@drawable/selector_cb_btn"
                 android:paddingLeft="12dp"
                 android:paddingRight="12dp"
@@ -146,9 +197,9 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:focusable="true"
-                android:background="@color/white_ffffff"
                 android:layout_marginTop="1dp"
+                android:background="@color/white_ffffff"
+                android:focusable="true"
                 android:focusableInTouchMode="true"
                 android:padding="10dp">
 

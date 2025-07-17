@@ -31,7 +31,7 @@ public class ParamsTask extends OrderTask {
     }
 
     public void setData(ParamsKeyEnum key) {
-        response.responseValue =data = new byte[]{
+        response.responseValue = data = new byte[]{
                 (byte) 0xED,
                 (byte) 0x00,
                 (byte) key.getParamsKey(),
@@ -529,6 +529,17 @@ public class ParamsTask extends OrderTask {
                 (byte) key.getParamsKey(),
                 (byte) 0x01,
                 (byte) rssi
+        };
+        response.responseValue = data;
+    }
+
+    public void setFilterWifiBand(int band) {
+        data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) ParamsKeyEnum.KEY_WIFI_FILTER_BAND.getParamsKey(),
+                (byte) 0x01,
+                (byte) band
         };
         response.responseValue = data;
     }

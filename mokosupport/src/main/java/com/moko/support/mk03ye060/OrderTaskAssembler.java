@@ -666,6 +666,12 @@ public class OrderTaskAssembler {
         return task;
     }
 
+    public static OrderTask setFilterWifiBand(int band) {
+        ParamsTask task = new ParamsTask();
+        task.setFilterWifiBand(band);
+        return task;
+    }
+
     public static OrderTask setFilterRelationship(@IntRange(from = 0, to = 7) int relationship) {
         ParamsTask task = new ParamsTask();
         task.setFilterRelationship(relationship);
@@ -849,6 +855,12 @@ public class OrderTaskAssembler {
     public static OrderTask getWifiFilterRSSI() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_RSSI);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterBand() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_BAND);
         return task;
     }
 
