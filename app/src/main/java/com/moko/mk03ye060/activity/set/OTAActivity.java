@@ -97,7 +97,7 @@ public class OTAActivity extends BaseActivity<ActivityOtaMk03ye060Binding> {
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 50 * 1000);
+            }, 100 * 1000);
             showLoadingProgressDialog();
             setOTA(firmwareFileUrlStr, otaType == 0 ? MQTTConstants.CONFIG_MSG_ID_OTA : MQTTConstants.CONFIG_MSG_ID_OTA_BLE);
         } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_OTA_RESULT || msg_id == MQTTConstants.NOTIFY_MSG_ID_OTA_BLE_RESULT) {
@@ -161,7 +161,7 @@ public class OTAActivity extends BaseActivity<ActivityOtaMk03ye060Binding> {
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 100 * 1000);
+        }, 30 * 1000);
         showLoadingProgressDialog();
         getDeviceStatus();
     }
