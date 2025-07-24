@@ -383,8 +383,10 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
     @Override
     public void onItemClick(BaseQuickAdapter adapter, View view, int position) {
         MokoDevice mokoDevice = (MokoDevice) adapter.getItem(position);
-        if (mokoDevice == null)
+        if (mokoDevice == null) {
+            ToastUtils.showToast(this,"device is null");
             return;
+        }
         if (!MQTTSupport.getInstance().isConnected()) {
             ToastUtils.showToast(this, R.string.network_error);
             return;
@@ -478,7 +480,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
             return;
         }
         // 收到任何信息都认为在线，除了遗愿信息
-        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_SCAN_RESULT && isDurationVoid())
+        if ((msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_SCAN_RESULT || msg_id == MQTTConstants.NOTIFY_MSG_ID_WIFI_FILTER_UPLOAD) && isDurationVoid())
             return;
         Type type = new TypeToken<MsgNotify<Object>>() {
         }.getType();
@@ -554,7 +556,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
 
     public boolean isDurationVoid() {
         long current = SystemClock.elapsedRealtime();
-        if (current - mLastMessageTime > 500) {
+        if (current - mLastMessageTime > 600) {
             mLastMessageTime = current;
             return false;
         } else {

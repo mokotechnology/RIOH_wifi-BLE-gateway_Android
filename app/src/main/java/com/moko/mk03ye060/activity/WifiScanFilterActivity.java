@@ -309,6 +309,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
     }
 
     private void getFilterBand() {
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_WIFI_BAND;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {
