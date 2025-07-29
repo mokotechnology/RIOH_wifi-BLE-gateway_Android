@@ -60,7 +60,7 @@ public class MQTTConstants {
     public static final int CONFIG_MSG_ID_RESET_ENERGY_DATA = 1087;
     public static final int CONFIG_MSG_ID_WIFI_FILTER_RSSI = 1090;
     public static final int CONFIG_MSG_ID_WIFI_FILTER_MAC = 1091;
-    public static final int CONFIG_MSG_ID_WIFI_BAND = 1072;
+    public static final int CONFIG_MSG_ID_WIFI_BAND = 1092;
 
 
     // READ
@@ -107,7 +107,8 @@ public class MQTTConstants {
     public static final int READ_MSG_ID_LOAD_CHANGE_ENABLE = 2085;
     public static final int READ_MSG_ID_WIFI_FILTER_RSSI = 2090;
     public static final int READ_MSG_ID_WIFI_FILTER_MAC = 2091;
-    public static final int READ_MSG_ID_WIFI_BAND = 2072;
+    public static final int READ_MSG_ID_WIFI_BAND = 2092;
+    public static final int READ_MSG_ID_WIFI_CHANNEL = 2093;
 
 
     // NOTIFY

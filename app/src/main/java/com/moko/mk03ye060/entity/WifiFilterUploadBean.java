@@ -10,7 +10,8 @@ import java.util.List;
 public class WifiFilterUploadBean {
     public long timestamp;
     public List<WifiData> wifi_data;
-    public static class WifiData{
+
+    public static class WifiData {
         public String ssid;
         public String bssid;
         public int rssi;
