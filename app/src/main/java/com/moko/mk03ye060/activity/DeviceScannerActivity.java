@@ -107,7 +107,7 @@ public class DeviceScannerActivity extends BaseActivity<ActivityScannerMk03ye060
         byte[] data = map.get(new ParcelUuid(OrderServices.SERVICE_ADV.getUuid()));
         if (data == null || data.length != 1) return;
         deviceInfo.deviceType = data[0] & 0xFF;
-        if (deviceInfo.deviceType != 0x01) return;
+        if (deviceInfo.deviceType != 0x00) return;
         mDeviceMap.put(deviceInfo.mac, deviceInfo);
     }
 
