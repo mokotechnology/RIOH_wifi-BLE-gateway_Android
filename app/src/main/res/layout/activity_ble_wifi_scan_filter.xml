@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="@color/blue_0188cc">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:onClick="onBack"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="WiFi Scan and Filter"
+            android:textColor="@color/white_ffffff"
+            android:textSize="17sp" />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:onClick="onSave"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:src="@drawable/ic_save" />
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/grey_f2f2f2">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="10dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/rssi_1m"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Filter by RSSI"
+                    android:textColor="@color/black_333333"
+                    android:textSize="15sp"
+                    app:layout_constraintBottom_toTopOf="@id/sb_rssi_filter"
+                    app:layout_constraintLeft_toLeftOf="parent" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15dp"
+                    android:text="(-100dBm~0dBm)"
+                    android:textColor="@color/grey_b3b3b3"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toTopOf="@id/sb_rssi_filter"
+                    app:layout_constraintLeft_toRightOf="@id/rssi_1m" />
+
+                <SeekBar
+                    android:id="@+id/sb_rssi_filter"
+                    style="@style/CustomSeekbarStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="20dp"
+                    android:max="100"
+                    android:maxHeight="2dp"
+                    android:minHeight="2dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp"
+                    android:progress="0"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toLeftOf="@id/tv_rssi_filter_value"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_rssi_filter_value"
+                    android:layout_width="70dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="-100dBm"
+                    android:textColor="@color/black_333333"
+                    android:textSize="15sp"
+                    app:layout_constraintBottom_toBottomOf="@id/sb_rssi_filter"
+                    app:layout_constraintLeft_toRightOf="@id/sb_rssi_filter"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/sb_rssi_filter" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="10dp"
+                android:text="Filter by MAC Address"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/et_mac_address"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/shape_radius_white_bg"
+                android:digits="0123456789abcdefABCDEF"
+                android:hint="0~6 Bytes"
+                android:maxLength="12"
+                android:paddingStart="5dp"
+                android:textColor="@color/black_333333"
+                android:textColorHint="@color/grey_ebebeb"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingStart="10dp"
+                android:text="Filter by SSID Name"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/etSsidName"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/shape_radius_white_bg"
+                android:hint="0~32 Characters"
+                android:maxLength="32"
+                android:paddingStart="5dp"
+                android:singleLine="true"
+                android:textColor="@color/black_333333"
+                android:textColorHint="@color/grey_ebebeb"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingStart="10dp"
+                android:text="Channel Dwell Time"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/etDwellTime"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/shape_radius_white_bg"
+                android:hint="100-10000, ms"
+                android:inputType="number"
+                android:maxLength="5"
+                android:paddingStart="5dp"
+                android:textColor="@color/black_333333"
+                android:textColorHint="@color/grey_ebebeb"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingStart="10dp"
+                android:text="2.4 GHZ Channel"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh1"
+                    style="@style/channelCheckBox"
+                    android:text="CH1" />
+
+                <CheckBox
+                    android:id="@+id/cbCh2"
+                    style="@style/channelCheckBox"
+                    android:text="CH2" />
+
+                <CheckBox
+                    android:id="@+id/cbCh3"
+                    style="@style/channelCheckBox"
+                    android:text="CH3" />
+
+                <CheckBox
+                    android:id="@+id/cbCh4"
+                    style="@style/channelCheckBox"
+                    android:text="CH4" />
+
+                <CheckBox
+                    android:id="@+id/cbCh5"
+                    style="@style/channelCheckBox"
+                    android:text="CH5" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh6"
+                    style="@style/channelCheckBox"
+                    android:text="CH6" />
+
+                <CheckBox
+                    android:id="@+id/cbCh7"
+                    style="@style/channelCheckBox"
+                    android:text="CH7" />
+
+                <CheckBox
+                    android:id="@+id/cbCh8"
+                    style="@style/channelCheckBox"
+                    android:text="CH8" />
+
+                <CheckBox
+                    android:id="@+id/cbCh9"
+                    style="@style/channelCheckBox"
+                    android:text="CH9" />
+
+                <CheckBox
+                    android:id="@+id/cbCh10"
+                    style="@style/channelCheckBox"
+                    android:text="CH10" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="3dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh11"
+                    style="@style/channelCheckBox"
+                    android:text="CH11" />
+
+                <CheckBox
+                    android:id="@+id/cbCh12"
+                    style="@style/channelCheckBox"
+                    android:text="CH12" />
+
+                <CheckBox
+                    android:id="@+id/cbCh13"
+                    style="@style/channelCheckBox"
+                    android:text="CH13" />
+
+                <CheckBox
+                    android:id="@+id/cbCh14"
+                    style="@style/channelCheckBox"
+                    android:text="CH14" />
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:paddingStart="10dp"
+                android:text="5.0 GHZ Channel"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh36"
+                    style="@style/channelCheckBox"
+                    android:text="CH36" />
+
+                <CheckBox
+                    android:id="@+id/cbCh40"
+                    style="@style/channelCheckBox"
+                    android:text="CH40" />
+
+                <CheckBox
+                    android:id="@+id/cbCh44"
+                    style="@style/channelCheckBox"
+                    android:text="CH44" />
+
+                <CheckBox
+                    android:id="@+id/cbCh48"
+                    style="@style/channelCheckBox"
+                    android:text="CH48" />
+
+                <CheckBox
+                    android:id="@+id/cbCh52"
+                    style="@style/channelCheckBox"
+                    android:text="CH52" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh56"
+                    style="@style/channelCheckBox"
+                    android:text="CH56" />
+
+                <CheckBox
+                    android:id="@+id/cbCh60"
+                    style="@style/channelCheckBox"
+                    android:text="CH60" />
+
+                <CheckBox
+                    android:id="@+id/cbCh64"
+                    style="@style/channelCheckBox"
+                    android:text="CH64" />
+
+                <CheckBox
+                    android:id="@+id/cbCh100"
+                    style="@style/channelCheckBox"
+                    android:text="CH100" />
+
+                <CheckBox
+                    android:id="@+id/cbCh104"
+                    style="@style/channelCheckBox"
+                    android:text="CH104" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh108"
+                    style="@style/channelCheckBox"
+                    android:text="CH108" />
+
+                <CheckBox
+                    android:id="@+id/cbCh112"
+                    style="@style/channelCheckBox"
+                    android:text="CH112" />
+
+                <CheckBox
+                    android:id="@+id/cbCh116"
+                    style="@style/channelCheckBox"
+                    android:text="CH116" />
+
+                <CheckBox
+                    android:id="@+id/cbCh120"
+                    style="@style/channelCheckBox"
+                    android:text="CH120" />
+
+                <CheckBox
+                    android:id="@+id/cbCh124"
+                    style="@style/channelCheckBox"
+                    android:text="CH124" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh128"
+                    style="@style/channelCheckBox"
+                    android:text="CH128" />
+
+                <CheckBox
+                    android:id="@+id/cbCh132"
+                    style="@style/channelCheckBox"
+                    android:text="CH132" />
+
+                <CheckBox
+                    android:id="@+id/cbCh136"
+                    style="@style/channelCheckBox"
+                    android:text="CH136" />
+
+                <CheckBox
+                    android:id="@+id/cbCh140"
+                    style="@style/channelCheckBox"
+                    android:text="CH140" />
+
+                <CheckBox
+                    android:id="@+id/cbCh144"
+                    style="@style/channelCheckBox"
+                    android:text="CH144" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh149"
+                    style="@style/channelCheckBox"
+                    android:text="CH149" />
+
+                <CheckBox
+                    android:id="@+id/cbCh153"
+                    style="@style/channelCheckBox"
+                    android:text="CH153" />
+
+                <CheckBox
+                    android:id="@+id/cbCh157"
+                    style="@style/channelCheckBox"
+                    android:text="CH157" />
+
+                <CheckBox
+                    android:id="@+id/cbCh161"
+                    style="@style/channelCheckBox"
+                    android:text="CH161" />
+
+                <CheckBox
+                    android:id="@+id/cbCh165"
+                    style="@style/channelCheckBox"
+                    android:text="CH165" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

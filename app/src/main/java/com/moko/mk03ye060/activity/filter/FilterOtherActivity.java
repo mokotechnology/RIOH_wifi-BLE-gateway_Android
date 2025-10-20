@@ -57,11 +57,6 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getFilterOther();
     }
 
@@ -172,6 +167,11 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
     }
 
     private void getFilterOther() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_FILTER_OTHER;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

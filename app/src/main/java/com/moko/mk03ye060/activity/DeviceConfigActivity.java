@@ -22,6 +22,7 @@ import com.moko.ble.lib.event.OrderTaskResponseEvent;
 import com.moko.ble.lib.task.OrderTaskResponse;
 import com.moko.mk03ye060.AppConstants;
 import com.moko.mk03ye060.R;
+import com.moko.mk03ye060.activity.set.BleWifiScanFilterActivity;
 import com.moko.mk03ye060.base.BaseActivity;
 import com.moko.mk03ye060.databinding.ActivityDeviceConfigMk03ye060Binding;
 import com.moko.mk03ye060.db.DBTools;
@@ -66,7 +67,7 @@ public class DeviceConfigActivity extends BaseActivity<ActivityDeviceConfigMk03y
         mHandler = new Handler(Looper.getMainLooper());
         mBind.tvWifiScanFilter.setOnClickListener(v -> {
             if (isWindowLocked()) return;
-            startActivity(new Intent(this, WifiScanFilterActivity.class));
+            startActivity(new Intent(this, BleWifiScanFilterActivity.class));
         });
     }
 

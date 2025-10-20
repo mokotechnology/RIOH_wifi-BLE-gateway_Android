@@ -1,6 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.moko.mk03ye060">
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- SDCard中创建与删除文件权限 -->
     <uses-permission
         android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"
@@ -292,11 +291,27 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustPan" />
 
-        <activity android:name=".activity.WifiScanFilterActivity"
-            android:screenOrientation="portrait"/>
+        <activity
+            android:name=".activity.WifiScanFilterActivity"
+            android:screenOrientation="portrait" />
 
-        <activity android:name=".activity.set.WifiFilterUploadActivity"
-            android:screenOrientation="portrait"/>
+        <activity
+            android:name=".activity.set.WifiFilterUploadActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".activity.BleScanDurationActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".activity.set.BleWifiScanFilterActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.ScanChannelActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activity.ChannelDwellTimeActivity"
+            android:screenOrientation="portrait" />
 
     </application>
 

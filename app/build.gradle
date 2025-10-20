@@ -6,13 +6,13 @@ if (!isLibrary.toBoolean()) {
 
 android {
     compileSdk 34
+    namespace = "com.moko.mk03ye060"
 
     defaultConfig {
         if (!isLibrary.toBoolean()) {
             applicationId = "com.moko.mk03ye060"
         }
-        namespace = "com.moko.mk03ye060"
-        minSdkVersion 21
+        minSdkVersion 23
         targetSdkVersion 34
         versionCode 104
         versionName "1.0.4"
@@ -40,8 +40,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 
     viewBinding {

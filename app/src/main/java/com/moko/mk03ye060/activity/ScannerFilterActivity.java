@@ -31,13 +31,11 @@ import java.util.List;
 public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk03ye060Binding> implements SeekBar.OnSeekBarChangeListener {
     private final String FILTER_ASCII = "[ -~]*";
     private boolean mSavedParamsError;
-    private ArrayList<String> filterMacAddress;
-    private ArrayList<String> filterAdvName;
+    private final ArrayList<String> filterMacAddress = new ArrayList<>();
+    private final ArrayList<String> filterAdvName = new ArrayList<>();
 
     @Override
     protected void onCreate() {
-        filterMacAddress = new ArrayList<>();
-        filterAdvName = new ArrayList<>();
         InputFilter filter = (source, start, end, dest, dstart, dend) -> {
             if (!(source + "").matches(FILTER_ASCII)) return "";
             return null;
@@ -45,10 +43,11 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
         mBind.sbRssiFilter.setOnSeekBarChangeListener(this);
         mBind.etAdvName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(20), filter});
         showLoadingProgressDialog();
-        List<OrderTask> orderTasks = new ArrayList<>(3);
+        List<OrderTask> orderTasks = new ArrayList<>(4);
         orderTasks.add(OrderTaskAssembler.getFilterRSSI());
         orderTasks.add(OrderTaskAssembler.getFilterMacRules());
         orderTasks.add(OrderTaskAssembler.getFilterNameRules());
+        orderTasks.add(OrderTaskAssembler.getBleScanDuration());
         MokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[]{}));
     }
 
@@ -124,20 +123,13 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
                             int result = value[4] & 0xFF;
                             switch (configKeyEnum) {
                                 case KEY_FILTER_MAC_RULES:
+                                case KEY_BLE_SCAN_DURATION:
                                 case KEY_FILTER_RELATIONSHIP:
-                                    if (result != 1) {
-                                        mSavedParamsError = true;
-                                    }
+                                    if (result != 1) mSavedParamsError = true;
                                     break;
                                 case KEY_FILTER_RSSI:
-                                    if (result != 1) {
-                                        mSavedParamsError = true;
-                                    }
-                                    if (mSavedParamsError) {
-                                        ToastUtils.showToast(this, "Setup failed！");
-                                    } else {
-                                        ToastUtils.showToast(this, "Setup succeed！");
-                                    }
+                                    if (result != 1) mSavedParamsError = true;
+                                    ToastUtils.showToast(this, mSavedParamsError ? "Setup failed！" : "Setup succeed！");
                                     break;
                             }
                         } else if (flag == 0x00) {
@@ -159,6 +151,10 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
                                     }
                                     mBind.etMacAddress.setText(filterMacAddress.get(0));
                                     break;
+                                case KEY_BLE_SCAN_DURATION:
+                                    int duration = MokoUtils.toInt(Arrays.copyOfRange(value, 4, value.length));
+                                    mBind.etScanDuration.setText(String.valueOf(duration));
+                                    break;
 
                             }
                         }
@@ -173,15 +169,19 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
         if (isParaError()) return;
         int rssi = mBind.sbRssiFilter.getProgress() - 127;
         showLoadingProgressDialog();
-        List<OrderTask> orderTasks = new ArrayList<>(4);
+        List<OrderTask> orderTasks = new ArrayList<>(5);
         orderTasks.add(OrderTaskAssembler.setFilterNameRules(filterAdvName));
         orderTasks.add(OrderTaskAssembler.setFilterMacRules(filterMacAddress));
+        orderTasks.add(OrderTaskAssembler.setBleScanDuration(Integer.parseInt(mBind.etScanDuration.getText().toString())));
         orderTasks.add(OrderTaskAssembler.setFilterRelationship(7));
         orderTasks.add(OrderTaskAssembler.setFilterRSSI(rssi));
         MokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[]{}));
     }
 
     private boolean isParaError() {
+        if (TextUtils.isEmpty(mBind.etScanDuration.getText())) return true;
+        int duration = Integer.parseInt(mBind.etScanDuration.getText().toString());
+        if (duration < 5 || duration > 3600) return true;
         String filerMacStr = mBind.etMacAddress.getText().toString();
         int length = filerMacStr.length();
         if (!TextUtils.isEmpty(filerMacStr)) {

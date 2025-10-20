@@ -134,7 +134,7 @@ public abstract class BaseActivity<VM extends ViewBinding> extends FragmentActiv
     }
 
     public String assembleWriteCommonData(int msgId, String mac, JsonObject jsonObject) {
-        MsgConfigReq<JsonObject> configReq = new MsgConfigReq();
+        MsgConfigReq<JsonObject> configReq = new MsgConfigReq<>();
         MsgDeviceInfo deviceInfo = new MsgDeviceInfo();
         deviceInfo.mac = mac;
         configReq.device_info = deviceInfo;

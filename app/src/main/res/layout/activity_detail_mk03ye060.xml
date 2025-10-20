@@ -54,7 +54,7 @@
             android:background="@drawable/shape_corner_btn_bg"
             android:gravity="center"
             android:onClick="onScannerOptionSetting"
-            android:text="BLE Filter and Upload"
+            android:text="BLE Scan and Filter"
             android:textColor="@color/white_ffffff"
             android:textSize="15sp" />
 
@@ -78,40 +78,16 @@
             android:layout_weight="1"
             android:background="@drawable/shape_corner_btn_bg"
             android:gravity="center"
-            android:text="WIFI Filter and Upload"
+            android:text="WIFI Scan and Filter"
             android:textColor="@color/white_ffffff"
             android:textSize="15sp" />
     </LinearLayout>
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_marginLeft="12dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginRight="12dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:text="Scanner"
-            android:textColor="@color/black_333333"
-            android:textSize="15sp" />
-
-        <ImageView
-            android:id="@+id/iv_scan_switch"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:layout_alignParentRight="true"
-            android:onClick="onScanSwitch"
-            android:src="@drawable/checkbox_close" />
-    </RelativeLayout>
 
     <TextView
         android:id="@+id/tv_manage_devices"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:clickable="true"
+        android:layout_marginTop="10dp"
         android:drawableRight="@drawable/arrow_right"
         android:gravity="center_vertical"
         android:onClick="onManageBleDevices"
@@ -119,9 +95,7 @@
         android:paddingRight="12dp"
         android:text="Manage BLE devices"
         android:textColor="@color/black_333333"
-        android:textSize="15sp"
-        android:visibility="gone"
-        tools:visibility="visible" />
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/tv_scan_device_total"
@@ -131,6 +105,18 @@
         android:layout_marginTop="10dp"
         android:layout_marginRight="12dp"
         android:text="@string/scan_device_total"
+        android:textColor="@color/black_333333"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvUpdateTime"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="Last update time: "
         android:textColor="@color/black_333333"
         android:textSize="15sp"
         android:visibility="gone"
@@ -144,10 +130,7 @@
         android:layout_weight="1.0"
         android:orientation="vertical"
         android:overScrollMode="never"
-        android:visibility="gone"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:itemCount="3"
-        tools:listitem="@layout/item_scan_device_mk03ye060"
-        tools:visibility="visible" />
-
+        tools:listitem="@layout/item_scan_device_mk03ye060" />
 </LinearLayout>

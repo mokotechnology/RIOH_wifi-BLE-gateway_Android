@@ -44,11 +44,6 @@ public class UploadDataOptionActivity extends BaseActivity<ActivityUploadDataOpt
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getUploadDataOption();
     }
 
@@ -120,6 +115,11 @@ public class UploadDataOptionActivity extends BaseActivity<ActivityUploadDataOpt
     }
 
     private void getUploadDataOption() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_UPLOAD_DATA_OPTION;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

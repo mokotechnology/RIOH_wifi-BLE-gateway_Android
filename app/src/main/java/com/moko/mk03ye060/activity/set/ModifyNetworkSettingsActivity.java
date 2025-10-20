@@ -47,11 +47,6 @@ public class ModifyNetworkSettingsActivity extends BaseActivity<ActivityNetworkS
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getNetworkSettings();
     }
 
@@ -130,6 +125,11 @@ public class ModifyNetworkSettingsActivity extends BaseActivity<ActivityNetworkS
     }
 
     private void getNetworkSettings() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_NETWORK_SETTINGS;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

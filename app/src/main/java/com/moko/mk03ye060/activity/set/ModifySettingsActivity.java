@@ -56,12 +56,7 @@ public class ModifySettingsActivity extends BaseActivity<ActivityModifySettingsM
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mqttDeviceConfig = new MQTTConfig();
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
-        mBind.tvName.postDelayed(this::getMqttSettings, 1000);
+        getMqttSettings();
     }
 
     @Override
@@ -206,6 +201,11 @@ public class ModifySettingsActivity extends BaseActivity<ActivityModifySettingsM
     }
 
     private void getMqttSettings() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_MQTT_SETTINGS;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

@@ -14,20 +14,20 @@ import com.google.gson.reflect.TypeToken;
 import com.moko.mk03ye060.AppConstants;
 import com.moko.mk03ye060.R;
 import com.moko.mk03ye060.activity.set.DeviceSettingActivity;
-import com.moko.mk03ye060.activity.set.WifiFilterUploadActivity;
 import com.moko.mk03ye060.adapter.ScanDeviceAdapter;
+import com.moko.mk03ye060.adapter.WifiFilterUploadAdapter;
 import com.moko.mk03ye060.base.BaseActivity;
 import com.moko.mk03ye060.databinding.ActivityDetailMk03ye060Binding;
 import com.moko.mk03ye060.db.DBTools;
 import com.moko.mk03ye060.entity.MQTTConfig;
 import com.moko.mk03ye060.entity.MokoDevice;
+import com.moko.mk03ye060.entity.WifiFilterUploadBean;
 import com.moko.mk03ye060.utils.SPUtiles;
 import com.moko.mk03ye060.utils.ToastUtils;
 import com.moko.support.mk03ye060.MQTTConstants;
 import com.moko.support.mk03ye060.MQTTSupport;
 import com.moko.support.mk03ye060.entity.BXPButtonInfo;
 import com.moko.support.mk03ye060.entity.BleConnectedList;
-import com.moko.support.mk03ye060.entity.MsgConfigResult;
 import com.moko.support.mk03ye060.entity.MsgNotify;
 import com.moko.support.mk03ye060.entity.MsgReadResult;
 import com.moko.support.mk03ye060.entity.OtherDeviceInfo;
@@ -40,19 +40,25 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.lang.reflect.Type;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 
 public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Binding> {
     public static final String TAG = DeviceDetailActivity.class.getSimpleName();
     private MokoDevice mMokoDevice;
     private MQTTConfig appMqttConfig;
     private String mAppTopic;
-    private boolean mScanSwitch;
-    private final ScanDeviceAdapter mAdapter = new ScanDeviceAdapter();
+    private ScanDeviceAdapter mAdapter;
+    private WifiFilterUploadAdapter wifiAdapter;
     private final List<String> mScanDevices = new ArrayList<>();
     private Handler mHandler;
     private BXPButtonInfo mConnectedBXPButtonInfo;
+    private final List<WifiFilterUploadBean.WifiData> wifiData = new LinkedList<>();
+    private final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
 
     @Override
     protected void onCreate() {
@@ -63,38 +69,12 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
         mHandler = new Handler(Looper.getMainLooper());
 
         mBind.tvDeviceName.setText(mMokoDevice.name);
-        mAdapter.openLoadAnimation();
-        mBind.rvDevices.setAdapter(mAdapter);
-
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
-        getScanConfig();
-        mBind.tvWifiFilterUpload.setOnClickListener(v -> {
-            if (isWindowLocked()) return;
-            if (!MQTTSupport.getInstance().isConnected()) {
-                ToastUtils.showToast(this, R.string.network_error);
-                return;
-            }
-            Intent intent = new Intent(this, WifiFilterUploadActivity.class);
-            intent.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-            startActivity(intent);
-        });
+        mBind.tvWifiFilterUpload.setOnClickListener(v -> startActivity(WifiScanFilterActivity.class));
     }
 
     @Override
     protected ActivityDetailMk03ye060Binding getViewBinding() {
         return ActivityDetailMk03ye060Binding.inflate(getLayoutInflater());
-    }
-
-    private void changeView() {
-        mBind.ivScanSwitch.setImageResource(mScanSwitch ? R.drawable.checkbox_open : R.drawable.checkbox_close);
-        mBind.tvScanDeviceTotal.setVisibility(mScanSwitch ? View.VISIBLE : View.GONE);
-        mBind.tvScanDeviceTotal.setText(getString(R.string.scan_device_total, mScanDevices.size()));
-        mBind.tvManageDevices.setVisibility(mScanSwitch ? View.VISIBLE : View.GONE);
-        mBind.rvDevices.setVisibility(mScanSwitch ? View.VISIBLE : View.GONE);
     }
 
     @Override
@@ -118,40 +98,49 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
             XLog.e(e);
             return;
         }
-        if (msg_id == MQTTConstants.READ_MSG_ID_SCAN_CONFIG) {
-            Type type = new TypeToken<MsgReadResult<JsonObject>>() {
-            }.getType();
-            MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
-            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac))
-                return;
-            dismissLoadingProgressDialog();
-            mHandler.removeMessages(0);
-            mScanSwitch = result.data.get("scan_switch").getAsInt() == 1;
-            changeView();
-        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_SCAN_RESULT) {
+        if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_SCAN_RESULT) {
             Type type = new TypeToken<MsgNotify<List<JsonObject>>>() {
             }.getType();
             MsgNotify<List<JsonObject>> result = new Gson().fromJson(message, type);
-            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac))
-                return;
+            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
+            //蓝牙扫描上报
+            if (null == mAdapter) {
+                mScanDevices.clear();
+                wifiAdapter = null;
+                mAdapter = new ScanDeviceAdapter();
+                mAdapter.openLoadAnimation();
+                mBind.rvDevices.setAdapter(mAdapter);
+                mAdapter.setNewData(mScanDevices);
+            }
+            mBind.tvManageDevices.setVisibility(View.VISIBLE);
+            mBind.tvUpdateTime.setVisibility(View.GONE);
             for (JsonObject jsonObject : result.data) {
                 mScanDevices.add(0, jsonObject.toString());
             }
             mBind.tvScanDeviceTotal.setText(getString(R.string.scan_device_total, mScanDevices.size()));
             mAdapter.replaceData(mScanDevices);
-        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_SCAN_CONFIG) {
-            Type type = new TypeToken<MsgConfigResult<?>>() {
+        } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_WIFI_FILTER_UPLOAD) {
+            //wifi扫描上报
+            Type type = new TypeToken<MsgNotify<WifiFilterUploadBean>>() {
             }.getType();
-            MsgConfigResult<?> result = new Gson().fromJson(message, type);
-            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac))
-                return;
-            dismissLoadingProgressDialog();
-            mHandler.removeMessages(0);
-            if (result.result_code == 0) {
-                ToastUtils.showToast(this, "Set up succeed");
-            } else {
-                ToastUtils.showToast(this, "Set up failed");
+            MsgNotify<WifiFilterUploadBean> result = new Gson().fromJson(message, type);
+            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
+
+            mBind.tvManageDevices.setVisibility(View.GONE);
+            mBind.tvUpdateTime.setVisibility(View.VISIBLE);
+            if (null == wifiAdapter) {
+                wifiData.clear();
+                wifiAdapter = new WifiFilterUploadAdapter();
+                mAdapter = null;
+                wifiAdapter.openLoadAnimation();
+                mBind.rvDevices.setAdapter(wifiAdapter);
+                wifiAdapter.setNewData(wifiData);
             }
+            String lastTime = sdf.format(new Date(result.data.timestamp));
+            wifiData.addAll(0, result.data.wifi_data);
+            mBind.tvUpdateTime.setText("Last update time：" + lastTime);
+            mBind.tvScanDeviceTotal.setText("Total " + wifiData.size() + " pieces of data");
+            wifiAdapter.replaceData(wifiData);
         } else if (msg_id == MQTTConstants.READ_MSG_ID_BLE_CONNECTED_LIST) {
             Type type = new TypeToken<MsgReadResult<BleConnectedList>>() {
             }.getType();
@@ -262,60 +251,27 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
     }
 
     public void onDeviceSetting(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent intent = new Intent(this, DeviceSettingActivity.class);
-        intent.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startActivity(intent);
+        startActivity(DeviceSettingActivity.class);
     }
 
     public void onPowerMeteringSetting(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, PowerMeteringActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startActivity(i);
+        startActivity(PowerMeteringActivity.class);
     }
 
     public void onScannerOptionSetting(View view) {
+        startActivity(ScannerUploadOptionActivity.class);
+    }
+
+    private void startActivity(Class<?> clazz) {
         if (isWindowLocked()) return;
         // 获取扫描过滤
         if (!MQTTSupport.getInstance().isConnected()) {
             ToastUtils.showToast(this, R.string.network_error);
             return;
         }
-        Intent i = new Intent(this, ScannerUploadOptionActivity.class);
+        Intent i = new Intent(this, clazz);
         i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
         startActivity(i);
-    }
-
-    public void onScanSwitch(View view) {
-        if (isWindowLocked()) return;
-        // 切换扫描开关
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        mScanSwitch = !mScanSwitch;
-        mBind.ivScanSwitch.setImageResource(mScanSwitch ? R.drawable.checkbox_open : R.drawable.checkbox_close);
-        mBind.tvManageDevices.setVisibility(mScanSwitch ? View.VISIBLE : View.GONE);
-        mBind.tvScanDeviceTotal.setVisibility(mScanSwitch ? View.VISIBLE : View.GONE);
-        mBind.tvScanDeviceTotal.setText(getString(R.string.scan_device_total, 0));
-        mBind.rvDevices.setVisibility(mScanSwitch ? View.VISIBLE : View.GONE);
-        mScanDevices.clear();
-        mAdapter.replaceData(mScanDevices);
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
-        showLoadingProgressDialog();
-        setScanConfig();
     }
 
     public void onManageBleDevices(View view) {
@@ -336,28 +292,6 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
     private void getBleConnectedList() {
         int msgId = MQTTConstants.READ_MSG_ID_BLE_CONNECTED_LIST;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
-        try {
-            MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
-        } catch (MqttException e) {
-            XLog.e(e);
-        }
-    }
-
-    private void getScanConfig() {
-        int msgId = MQTTConstants.READ_MSG_ID_SCAN_CONFIG;
-        String message = assembleReadCommon(msgId, mMokoDevice.mac);
-        try {
-            MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
-        } catch (MqttException e) {
-            XLog.e(e);
-        }
-    }
-
-    private void setScanConfig() {
-        int msgId = MQTTConstants.CONFIG_MSG_ID_SCAN_CONFIG;
-        JsonObject jsonObject = new JsonObject();
-        jsonObject.addProperty("scan_switch", mScanSwitch ? 1 : 0);
-        String message = assembleWriteCommonData(msgId, mMokoDevice.mac, jsonObject);
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
         } catch (MqttException e) {

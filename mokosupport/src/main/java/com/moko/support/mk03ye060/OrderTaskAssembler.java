@@ -20,7 +20,8 @@ import androidx.annotation.IntRange;
 public class OrderTaskAssembler {
     ///////////////////////////////////////////////////////////////////////////
     // READ
-    ///////////////////////////////////////////////////////////////////////////
+
+    /// ////////////////////////////////////////////////////////////////////////
     public static OrderTask getManufacturer() {
         GetManufacturerNameTask getManufacturerTask = new GetManufacturerNameTask();
         return getManufacturerTask;
@@ -329,9 +330,21 @@ public class OrderTaskAssembler {
         return task;
     }
 
+    public static OrderTask getBleScanDuration() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_BLE_SCAN_DURATION);
+        return task;
+    }
+
     public static OrderTask getFilterNameRules() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsLongKeyEnum.KEY_FILTER_NAME_RULES);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterSSid() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsLongKeyEnum.KEY_WIFI_FILTER_SSID);
         return task;
     }
 
@@ -404,7 +417,8 @@ public class OrderTaskAssembler {
 
     ///////////////////////////////////////////////////////////////////////////
     // WRITE
-    ///////////////////////////////////////////////////////////////////////////
+
+    /// ////////////////////////////////////////////////////////////////////////
 
     public static OrderTask reboot() {
         ParamsTask task = new ParamsTask();
@@ -726,6 +740,12 @@ public class OrderTaskAssembler {
         return task;
     }
 
+    public static OrderTask setBleScanDuration(@IntRange(from = 5, to = 3600) int duration) {
+        ParamsTask task = new ParamsTask();
+        task.setBleScanDuration(duration);
+        return task;
+    }
+
     public static OrderTask setMqttUserName(String username) {
         ParamsTask task = new ParamsTask();
         task.setLongChar(ParamsLongKeyEnum.KEY_MQTT_USERNAME, username);
@@ -740,7 +760,13 @@ public class OrderTaskAssembler {
 
     public static OrderTask setFilterNameRules(ArrayList<String> filterOtherRules) {
         ParamsTask task = new ParamsTask();
-        task.setFilterNameRules(filterOtherRules);
+        task.setFilterNameRules(filterOtherRules, ParamsLongKeyEnum.KEY_FILTER_NAME_RULES);
+        return task;
+    }
+
+    public static OrderTask setWifiFilterSSid(List<String> ssidFilter) {
+        ParamsTask task = new ParamsTask();
+        task.setFilterNameRules(ssidFilter, ParamsLongKeyEnum.KEY_WIFI_FILTER_SSID);
         return task;
     }
 
@@ -860,7 +886,19 @@ public class OrderTaskAssembler {
 
     public static OrderTask getWifiFilterBand() {
         ParamsTask task = new ParamsTask();
-        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_BAND);
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_RELATIONSHIP);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterChannel() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_CHANNEL);
+        return task;
+    }
+
+    public static OrderTask getWifiFilterChannelDwellTime() {
+        ParamsTask task = new ParamsTask();
+        task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_CHANNEL_DWELL_TIME);
         return task;
     }
 
@@ -879,6 +917,18 @@ public class OrderTaskAssembler {
     public static OrderTask getWifiFilterMacRules() {
         ParamsTask task = new ParamsTask();
         task.setData(ParamsKeyEnum.KEY_WIFI_FILTER_MAC_RULES);
+        return task;
+    }
+
+    public static OrderTask setWifiFilterChannel(long channel) {
+        ParamsTask task = new ParamsTask();
+        task.setWifiFilterChannel(channel);
+        return task;
+    }
+
+    public static OrderTask setWifiChannelDwellTime(int time) {
+        ParamsTask task = new ParamsTask();
+        task.setWifiChannelDwellTime(time);
         return task;
     }
 }

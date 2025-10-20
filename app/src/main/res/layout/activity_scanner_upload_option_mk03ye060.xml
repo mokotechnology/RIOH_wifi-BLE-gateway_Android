@@ -247,4 +247,18 @@
         android:text="Upload Data Option"
         android:textColor="@color/black_333333"
         android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/btnBleScanDuration"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/white_ffffff"
+        android:drawableRight="@drawable/arrow_right"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="Bluetooth Scan Duration"
+        android:textColor="@color/black_333333"
+        android:textSize="15sp" />
 </LinearLayout>

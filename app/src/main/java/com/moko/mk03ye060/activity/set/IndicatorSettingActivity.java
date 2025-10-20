@@ -49,11 +49,6 @@ public class IndicatorSettingActivity extends BaseActivity<ActivityIndicatorSett
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            IndicatorSettingActivity.this.finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getIndicatorStatus();
     }
 
@@ -136,6 +131,11 @@ public class IndicatorSettingActivity extends BaseActivity<ActivityIndicatorSett
     }
 
     private void getIndicatorStatus() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            IndicatorSettingActivity.this.finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_INDICATOR_STATUS;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

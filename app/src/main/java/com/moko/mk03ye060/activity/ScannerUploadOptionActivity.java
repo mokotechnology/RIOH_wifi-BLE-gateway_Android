@@ -71,6 +71,7 @@ public class ScannerUploadOptionActivity extends BaseActivity<ActivityScannerUpl
         showLoadingProgressDialog();
         getFilterRSSI();
         mBind.tvFilterPhy.setOnClickListener(v -> onFilterPhyClick());
+        mBind.btnBleScanDuration.setOnClickListener(v -> startActivity(BleScanDurationActivity.class));
     }
 
     @Override
@@ -250,56 +251,32 @@ public class ScannerUploadOptionActivity extends BaseActivity<ActivityScannerUpl
 
 
     public void onDuplicateDataFilter(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, DuplicateDataFilterActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startActivity(i);
+        startActivity(DuplicateDataFilterActivity.class);
     }
 
     public void onUploadDataOption(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, UploadDataOptionActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startActivity(i);
+        startActivity(UploadDataOptionActivity.class);
     }
 
     public void onFilterByMac(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterMacAddressActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startActivity(i);
+        startActivity(FilterMacAddressActivity.class);
     }
 
     public void onFilterByName(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterAdvNameActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startActivity(i);
+        startActivity( FilterAdvNameActivity.class);
     }
 
     public void onFilterByRawData(View view) {
+        startActivity( FilterRawDataSwitchActivity.class);
+    }
+
+    private void startActivity(Class<?> clazz){
         if (isWindowLocked()) return;
         if (!MQTTSupport.getInstance().isConnected()) {
             ToastUtils.showToast(this, R.string.network_error);
             return;
         }
-        Intent i = new Intent(this, FilterRawDataSwitchActivity.class);
+        Intent i = new Intent(this, clazz);
         i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
         startActivity(i);
     }

@@ -537,7 +537,7 @@ public class ParamsTask extends OrderTask {
         data = new byte[]{
                 (byte) 0xED,
                 (byte) 0x01,
-                (byte) ParamsKeyEnum.KEY_WIFI_FILTER_BAND.getParamsKey(),
+                (byte) ParamsKeyEnum.KEY_WIFI_FILTER_RELATIONSHIP.getParamsKey(),
                 (byte) 0x01,
                 (byte) band
         };
@@ -633,6 +633,18 @@ public class ParamsTask extends OrderTask {
         response.responseValue = data;
     }
 
+    public void setBleScanDuration(@IntRange(from = 5, to = 3600) int duration) {
+        byte[] bytes = MokoUtils.toByteArray(duration, 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) ParamsKeyEnum.KEY_BLE_SCAN_DURATION.getParamsKey(),
+                (byte) 0x02,
+                bytes[0],
+                bytes[1]
+        };
+    }
+
     public void setFile(ParamsLongKeyEnum key, File file) throws Exception {
         FileInputStream inputSteam = new FileInputStream(file);
         dataBytes = new byte[(int) file.length()];
@@ -671,58 +683,69 @@ public class ParamsTask extends OrderTask {
         }
     }
 
-    public void setFilterNameRules(ArrayList<String> filterNameRules) {
-        int length = 0;
-        for (String name : filterNameRules) {
-            length += 1;
-            length += name.length();
-        }
-        dataBytes = new byte[length];
-        int index = 0;
-        for (int i = 0, size = filterNameRules.size(); i < size; i++) {
-            String name = filterNameRules.get(i);
-            byte[] nameBytes = name.getBytes();
-            int l = nameBytes.length;
-            dataBytes[index] = (byte) l;
-            index++;
-            for (int j = 0; j < l; j++, index++) {
-                dataBytes[index] = nameBytes[j];
+    public void setFilterNameRules(List<String> filterNameRules, ParamsLongKeyEnum keyEnum) {
+        if (null == filterNameRules || filterNameRules.isEmpty()) {
+            response.responseValue = data = new byte[]{
+                    (byte) 0xEE,
+                    0x01,
+                    (byte) keyEnum.getParamsKey(),
+                    0x01,
+                    0x00,
+                    0x00
+            };
+        } else {
+            int length = 0;
+            for (String name : filterNameRules) {
+                length += 1;
+                length += name.length();
             }
-        }
-        dataLength = dataBytes.length;
-        if (dataLength != 0) {
-            if (dataLength % DATA_LENGTH_MAX > 0) {
-                packetCount = dataLength / DATA_LENGTH_MAX + 1;
+            dataBytes = new byte[length];
+            int index = 0;
+            for (int i = 0, size = filterNameRules.size(); i < size; i++) {
+                String name = filterNameRules.get(i);
+                byte[] nameBytes = name.getBytes();
+                int l = nameBytes.length;
+                dataBytes[index] = (byte) l;
+                index++;
+                for (int j = 0; j < l; j++, index++) {
+                    dataBytes[index] = nameBytes[j];
+                }
+            }
+            dataLength = dataBytes.length;
+            if (dataLength != 0) {
+                if (dataLength % DATA_LENGTH_MAX > 0) {
+                    packetCount = dataLength / DATA_LENGTH_MAX + 1;
+                } else {
+                    packetCount = dataLength / DATA_LENGTH_MAX;
+                }
             } else {
-                packetCount = dataLength / DATA_LENGTH_MAX;
+                packetCount = 1;
             }
-        } else {
-            packetCount = 1;
-        }
-        remainPack = packetCount - 1;
-        packetIndex = 0;
-        delayTime = DEFAULT_DELAY_TIME + 500L * packetCount;
-        if (packetCount > 1) {
-            data = new byte[DATA_LENGTH_MAX + 6];
-            data[0] = (byte) 0xEE;
-            data[1] = (byte) 0x01;
-            data[2] = (byte) ParamsLongKeyEnum.KEY_FILTER_NAME_RULES.getParamsKey();
-            data[3] = (byte) packetCount;
-            data[4] = (byte) packetIndex;
-            data[5] = (byte) DATA_LENGTH_MAX;
-            for (int i = 0; i < DATA_LENGTH_MAX; i++, dataOrigin++) {
-                data[i + 6] = dataBytes[dataOrigin];
-            }
-        } else {
-            data = new byte[dataLength + 6];
-            data[0] = (byte) 0xEE;
-            data[1] = (byte) 0x01;
-            data[2] = (byte) ParamsLongKeyEnum.KEY_FILTER_NAME_RULES.getParamsKey();
-            data[3] = (byte) packetCount;
-            data[4] = (byte) packetIndex;
-            data[5] = (byte) dataLength;
-            for (int i = 0; i < dataLength; i++) {
-                data[i + 6] = dataBytes[i];
+            remainPack = packetCount - 1;
+            packetIndex = 0;
+            delayTime = DEFAULT_DELAY_TIME + 500L * packetCount;
+            if (packetCount > 1) {
+                data = new byte[DATA_LENGTH_MAX + 6];
+                data[0] = (byte) 0xEE;
+                data[1] = (byte) 0x01;
+                data[2] = (byte) keyEnum.getParamsKey();
+                data[3] = (byte) packetCount;
+                data[4] = (byte) packetIndex;
+                data[5] = (byte) DATA_LENGTH_MAX;
+                for (int i = 0; i < DATA_LENGTH_MAX; i++, dataOrigin++) {
+                    data[i + 6] = dataBytes[dataOrigin];
+                }
+            } else {
+                data = new byte[dataLength + 6];
+                data[0] = (byte) 0xEE;
+                data[1] = (byte) 0x01;
+                data[2] = (byte) keyEnum.getParamsKey();
+                data[3] = (byte) packetCount;
+                data[4] = (byte) packetIndex;
+                data[5] = (byte) dataLength;
+                for (int i = 0; i < dataLength; i++) {
+                    data[i + 6] = dataBytes[i];
+                }
             }
         }
     }
@@ -1008,5 +1031,41 @@ public class ParamsTask extends OrderTask {
                 timeBytes[6],
                 timeBytes[7]
         };
+    }
+
+    public void setWifiFilterChannel(long channel) {
+        byte[] bytes = longToBytes(channel, 5);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) ParamsKeyEnum.KEY_WIFI_FILTER_CHANNEL.getParamsKey(),
+                (byte) 0x05,
+                bytes[0],
+                bytes[1],
+                bytes[2],
+                bytes[3],
+                bytes[4]
+        };
+    }
+
+    public void setWifiChannelDwellTime(int time) {
+        byte[] bytes = MokoUtils.toByteArray(time, 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) ParamsKeyEnum.KEY_WIFI_FILTER_CHANNEL_DWELL_TIME.getParamsKey(),
+                (byte) 0x02,
+                bytes[0],
+                bytes[1]
+        };
+    }
+
+    private byte[] longToBytes(long l, int size) {
+        //分配缓冲区，单位为字节，一个long类型占8个字节，所以分配为8
+        ByteBuffer byteBuffer = ByteBuffer.allocate(Long.SIZE / Byte.SIZE);
+        //参数一为起始位置（不指定默认为0），参数二为所放的值
+//        byteBuffer.putLong(0,l);
+        byteBuffer.putLong(0, l);
+        return Arrays.copyOfRange(byteBuffer.array(), 8 - size, byteBuffer.array().length);
     }
 }

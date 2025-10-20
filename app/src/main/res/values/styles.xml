@@ -56,4 +56,12 @@
         <item name="android:thumb">@drawable/seekbar_thumb</item>
         <item name="android:thumbOffset">0dp</item>
     </style>
+
+    <style name="channelCheckBox">
+        <item name="android:layout_width">0px</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/black_333333</item>
+    </style>
 </resources>

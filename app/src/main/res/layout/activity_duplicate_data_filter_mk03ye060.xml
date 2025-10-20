@@ -42,7 +42,7 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="55dp"
         android:paddingLeft="12dp"
         android:paddingRight="12dp">
 
@@ -57,12 +57,11 @@
         <TextView
             android:id="@+id/tv_filer_by"
             android:layout_width="200dp"
-            android:layout_height="40dp"
+            android:layout_height="45dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:layout_marginLeft="80dp"
             android:background="@drawable/shape_radius_blue_btn_bg"
-            android:clickable="true"
             android:gravity="center"
             android:minWidth="70dp"
             android:onClick="onFilterBy"
@@ -96,11 +95,11 @@
         <EditText
             android:id="@+id/et_filtering_period"
             android:layout_width="100dp"
-            android:layout_height="40dp"
+            android:layout_height="45dp"
             android:layout_centerVertical="true"
             android:layout_marginRight="20dp"
             android:layout_toLeftOf="@id/tv_unit"
-            android:background="@drawable/shape_corner_btn_bg_white"
+            android:background="@drawable/shape_radius_white_bg"
             android:gravity="center"
             android:hint="1-86400"
             android:inputType="number"

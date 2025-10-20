@@ -48,11 +48,6 @@ public class FilterTLMActivity extends BaseActivity<ActivityFilterTlmMk03ye060Bi
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getFilterTlm();
     }
 
@@ -108,6 +103,11 @@ public class FilterTLMActivity extends BaseActivity<ActivityFilterTlmMk03ye060Bi
     }
 
     private void getFilterTlm() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_FILTER_TLM;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

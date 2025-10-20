@@ -20,7 +20,7 @@ public class MQTTConstants {
     public static final int CONFIG_MSG_ID_NETWORK_SETTINGS = 1023;
     public static final int CONFIG_MSG_ID_MQTT_SETTINGS = 1030;
     public static final int CONFIG_MSG_ID_MQTT_CERT_FILE = 1031;
-    public static final int CONFIG_MSG_ID_SCAN_CONFIG = 1040;
+    public static final int CONFIG_MSG_ID_SCAN_DURATION = 1040;
     public static final int CONFIG_MSG_ID_FILTER_RELATIONSHIP = 1041;
     public static final int CONFIG_MSG_ID_FILTER_RSSI = 1042;
     public static final int CONFIG_MSG_ID_FILTER_MAC_ADDRESS = 1043;
@@ -60,7 +60,10 @@ public class MQTTConstants {
     public static final int CONFIG_MSG_ID_RESET_ENERGY_DATA = 1087;
     public static final int CONFIG_MSG_ID_WIFI_FILTER_RSSI = 1090;
     public static final int CONFIG_MSG_ID_WIFI_FILTER_MAC = 1091;
-    public static final int CONFIG_MSG_ID_WIFI_BAND = 1092;
+    public static final int CONFIG_MSG_ID_WIFI_SSID = 1092;
+    public static final int CONFIG_MSG_ID_WIFI_LOGIC = 1093;
+    public static final int CONFIG_MSG_ID_SCAN_CHANNEL = 1094;
+    public static final int CONFIG_MSG_ID_CHANNEL_DWELL_TIME = 1095;
 
 
     // READ
@@ -78,7 +81,7 @@ public class MQTTConstants {
     public static final int READ_MSG_ID_WIFI_SETTINGS = 2020;
     public static final int READ_MSG_ID_NETWORK_SETTINGS = 2023;
     public static final int READ_MSG_ID_MQTT_SETTINGS = 2030;
-    public static final int READ_MSG_ID_SCAN_CONFIG = 2040;
+    public static final int READ_MSG_ID_SCAN_DURATION = 2040;
     public static final int READ_MSG_ID_FILTER_RELATIONSHIP = 2041;
     public static final int READ_MSG_ID_FILTER_RSSI = 2042;
     public static final int READ_MSG_ID_FILTER_MAC_ADDRESS = 2043;
@@ -107,8 +110,10 @@ public class MQTTConstants {
     public static final int READ_MSG_ID_LOAD_CHANGE_ENABLE = 2085;
     public static final int READ_MSG_ID_WIFI_FILTER_RSSI = 2090;
     public static final int READ_MSG_ID_WIFI_FILTER_MAC = 2091;
-    public static final int READ_MSG_ID_WIFI_BAND = 2092;
-    public static final int READ_MSG_ID_WIFI_CHANNEL = 2093;
+    public static final int READ_MSG_ID_WIFI_SSID = 2092;
+    public static final int READ_MSG_ID_WIFI_LOGIC = 2093;
+    public static final int READ_MSG_ID_SCAN_CHANNEL = 2094;
+    public static final int READ_MSG_ID_CHANNEL_DWELL_TIME = 2095;
 
 
     // NOTIFY

@@ -49,9 +49,12 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
     public Handler mHandler;
     private List<String> filterAdvName;
     private InputFilter filter;
+    private boolean isWifi;
 
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate() {
+        isWifi = getIntent().getBooleanExtra("isWifi", false);
         filter = (source, start, end, dest, dstart, dend) -> {
             if (!(source + "").matches(FILTER_ASCII)) {
                 return "";
@@ -62,12 +65,11 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
         String mqttConfigAppStr = SPUtiles.getStringValue(this, AppConstants.SP_KEY_MQTT_CONFIG_APP, "");
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
+        if (isWifi) {
+            mBind.tvTitle.setText("Filter by SSID name");
+            mBind.tvEditFlag.setText("Edit SSID name");
+        }
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getFilterAdvName();
     }
 
@@ -91,7 +93,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
             XLog.e(e);
             return;
         }
-        if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_ADV_NAME) {
+        if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_ADV_NAME || msg_id == MQTTConstants.READ_MSG_ID_WIFI_SSID) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -101,7 +103,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
             mHandler.removeMessages(0);
             mBind.cbPreciseMatch.setChecked(result.data.get("precise").getAsInt() == 1);
             mBind.cbReverseFilter.setChecked(result.data.get("reverse").getAsInt() == 1);
-            JsonArray macList = result.data.getAsJsonArray("name");
+            JsonArray macList = result.data.getAsJsonArray(isWifi ? "SSID" : "name");
             int number = macList.size();
             filterAdvName = new ArrayList<>();
             if (number != 0) {
@@ -109,17 +111,18 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
                 for (JsonElement jsonElement : macList) {
                     filterAdvName.add(jsonElement.getAsString());
                     String advName = jsonElement.getAsString();
-                    View v = LayoutInflater.from(FilterAdvNameActivity.this).inflate(R.layout.item_adv_name_filter, mBind.llDavName, false);
+                    View v = LayoutInflater.from(this).inflate(R.layout.item_adv_name_filter, mBind.llDavName, false);
                     TextView title = v.findViewById(R.id.tv_adv_name_title);
                     EditText etAdvName = v.findViewById(R.id.et_adv_name);
-                    etAdvName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(20), filter});
-                    title.setText(String.format("ADV Name%d", index));
+                    if (isWifi) etAdvName.setHint("1-32 Characters");
+                    etAdvName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(isWifi ? 32 : 20), filter});
+                    title.setText(String.format(isWifi ? "Name%d" : "ADV Name%d", index));
                     etAdvName.setText(advName);
                     mBind.llDavName.addView(v);
                     index++;
                 }
             }
-        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_ADV_NAME) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_ADV_NAME || msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_SSID) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -144,7 +147,12 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
     }
 
     private void getFilterAdvName() {
-        int msgId = MQTTConstants.READ_MSG_ID_FILTER_ADV_NAME;
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
+        int msgId = isWifi ? MQTTConstants.READ_MSG_ID_WIFI_SSID : MQTTConstants.READ_MSG_ID_FILTER_ADV_NAME;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
@@ -175,9 +183,9 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
         }
         View v = LayoutInflater.from(this).inflate(R.layout.item_adv_name_filter, mBind.llDavName, false);
         TextView title = v.findViewById(R.id.tv_adv_name_title);
-        title.setText(String.format("ADV Name%d", count + 1));
+        title.setText(String.format(isWifi ? "Name%d" : "ADV Name%d", count + 1));
         EditText etAdvName = v.findViewById(R.id.et_adv_name);
-        etAdvName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(20), filter});
+        etAdvName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(isWifi ? 32 : 20), filter});
         mBind.llDavName.addView(v);
     }
 
@@ -201,14 +209,14 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
     }
 
     private void saveParams() {
-        int msgId = MQTTConstants.CONFIG_MSG_ID_FILTER_ADV_NAME;
+        int msgId = isWifi ? MQTTConstants.CONFIG_MSG_ID_WIFI_SSID : MQTTConstants.CONFIG_MSG_ID_FILTER_ADV_NAME;
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("precise", mBind.cbPreciseMatch.isChecked() ? 1 : 0);
         jsonObject.addProperty("reverse", mBind.cbReverseFilter.isChecked() ? 1 : 0);
         JsonArray macList = new JsonArray();
         for (String mac : filterAdvName)
             macList.add(mac);
-        jsonObject.add("name", macList);
+        jsonObject.add(isWifi ? "SSID" : "name", macList);
         String message = assembleWriteCommonData(msgId, mMokoDevice.mac, jsonObject);
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);

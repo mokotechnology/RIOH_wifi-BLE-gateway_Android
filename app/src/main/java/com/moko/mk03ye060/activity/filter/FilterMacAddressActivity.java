@@ -46,19 +46,16 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
 
     public Handler mHandler;
     private List<String> filterMacAddress;
+    private boolean isWifi;
 
     @Override
     protected void onCreate() {
+        isWifi = getIntent().getBooleanExtra("isWifi", false);
         mMokoDevice = (MokoDevice) getIntent().getSerializableExtra(AppConstants.EXTRA_KEY_DEVICE);
         String mqttConfigAppStr = SPUtiles.getStringValue(this, AppConstants.SP_KEY_MQTT_CONFIG_APP, "");
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getFilterMacAddress();
     }
 
@@ -82,7 +79,7 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
             XLog.e(e);
             return;
         }
-        if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_MAC_ADDRESS) {
+        if (msg_id == MQTTConstants.READ_MSG_ID_FILTER_MAC_ADDRESS || msg_id == MQTTConstants.READ_MSG_ID_WIFI_FILTER_MAC) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
@@ -100,7 +97,7 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
                 for (JsonElement jsonElement : macList) {
                     filterMacAddress.add(jsonElement.getAsString());
                     String macAddress = jsonElement.getAsString();
-                    View v = LayoutInflater.from(FilterMacAddressActivity.this).inflate(R.layout.item_mac_address_filter, mBind.llMacAddress, false);
+                    View v = LayoutInflater.from(this).inflate(R.layout.item_mac_address_filter, mBind.llMacAddress, false);
                     TextView title = v.findViewById(R.id.tv_mac_address_title);
                     EditText etMacAddress = v.findViewById(R.id.et_mac_address);
                     title.setText(String.format("MAC %d", index));
@@ -109,7 +106,7 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
                     index++;
                 }
             }
-        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_MAC_ADDRESS) {
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_FILTER_MAC_ADDRESS || msg_id == MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_MAC) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
             MsgConfigResult<?> result = new Gson().fromJson(message, type);
@@ -134,7 +131,12 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
     }
 
     private void getFilterMacAddress() {
-        int msgId = MQTTConstants.READ_MSG_ID_FILTER_MAC_ADDRESS;
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
+        int msgId = isWifi ? MQTTConstants.READ_MSG_ID_WIFI_FILTER_MAC : MQTTConstants.READ_MSG_ID_FILTER_MAC_ADDRESS;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
@@ -188,9 +190,8 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
         dialog.show(getSupportFragmentManager());
     }
 
-
     private void saveParams() {
-        int msgId = MQTTConstants.CONFIG_MSG_ID_FILTER_MAC_ADDRESS;
+        int msgId = isWifi ? MQTTConstants.CONFIG_MSG_ID_WIFI_FILTER_MAC : MQTTConstants.CONFIG_MSG_ID_FILTER_MAC_ADDRESS;
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("precise", mBind.cbPreciseMatch.isChecked() ? 1 : 0);
         jsonObject.addProperty("reverse", mBind.cbReverseFilter.isChecked() ? 1 : 0);

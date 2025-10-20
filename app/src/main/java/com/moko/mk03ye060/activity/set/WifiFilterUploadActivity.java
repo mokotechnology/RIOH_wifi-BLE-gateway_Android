@@ -82,11 +82,11 @@ public class WifiFilterUploadActivity extends BaseActivity<ActivityWifiFilterUpl
             startActivity(intent);
         });
         //读取当前wifi扫描信道
-        getWifiScanChannel();
+        getWifiScanLogic();
     }
 
-    private void getWifiScanChannel() {
-        int msgId = MQTTConstants.READ_MSG_ID_WIFI_CHANNEL;
+    private void getWifiScanLogic() {
+        int msgId = MQTTConstants.READ_MSG_ID_WIFI_LOGIC;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {
             MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
@@ -130,14 +130,14 @@ public class WifiFilterUploadActivity extends BaseActivity<ActivityWifiFilterUpl
             mBind.tvUpdateTime.setText("Last update time：" + lastTime);
             mBind.tvTotal.setText("Total " + data.size() + " pieces of data");
             adapter.replaceData(data);
-        } else if (msg_id == MQTTConstants.READ_MSG_ID_WIFI_CHANNEL) {
+        } else if (msg_id == MQTTConstants.READ_MSG_ID_WIFI_LOGIC) {
             Type type = new TypeToken<MsgReadResult<JsonObject>>() {
             }.getType();
             MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
             if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
             String channel = result.data.get("wifi_scan_channel").getAsString();
             mBind.tvWifiScanChannel.setText("Wifi scan channel: " + channel);
-            mHandler.postDelayed(this::getWifiScanChannel, 1000);
+            mHandler.postDelayed(this::getWifiScanLogic, 1000);
         }
     }
 

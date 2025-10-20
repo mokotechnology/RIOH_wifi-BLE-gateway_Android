@@ -12,6 +12,7 @@ public enum ParamsLongKeyEnum  {
     KEY_WIFI_CLIENT_CERT(0x49),
     KEY_WIFI_CLIENT_KEY(0x4A),
     KEY_FILTER_NAME_RULES(0x67),
+    KEY_WIFI_FILTER_SSID(0x57),
     ;
 
     private final int paramsKey;

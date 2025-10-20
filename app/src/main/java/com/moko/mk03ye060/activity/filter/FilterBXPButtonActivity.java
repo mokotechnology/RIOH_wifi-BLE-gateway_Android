@@ -45,11 +45,6 @@ public class FilterBXPButtonActivity extends BaseActivity<ActivityFilterBxpButto
         appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
         mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
         mHandler = new Handler(Looper.getMainLooper());
-        mHandler.postDelayed(() -> {
-            dismissLoadingProgressDialog();
-            FilterBXPButtonActivity.this.finish();
-        }, 30 * 1000);
-        showLoadingProgressDialog();
         getFilterBXPButton();
     }
 
@@ -128,6 +123,11 @@ public class FilterBXPButtonActivity extends BaseActivity<ActivityFilterBxpButto
     }
 
     private void getFilterBXPButton() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            FilterBXPButtonActivity.this.finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_FILTER_BXP_BUTTON;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {

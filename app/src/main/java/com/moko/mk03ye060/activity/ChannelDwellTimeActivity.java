@@ -1,0 +1,155 @@
+package com.moko.mk03ye060.activity;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.view.View;
+
+import com.elvishew.xlog.XLog;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
+import com.moko.mk03ye060.AppConstants;
+import com.moko.mk03ye060.base.BaseActivity;
+import com.moko.mk03ye060.databinding.ActivityChannelDwellTimeMk03ye060Binding;
+import com.moko.mk03ye060.entity.MQTTConfig;
+import com.moko.mk03ye060.entity.MokoDevice;
+import com.moko.mk03ye060.utils.SPUtiles;
+import com.moko.mk03ye060.utils.ToastUtils;
+import com.moko.support.mk03ye060.MQTTConstants;
+import com.moko.support.mk03ye060.MQTTSupport;
+import com.moko.support.mk03ye060.entity.MsgConfigResult;
+import com.moko.support.mk03ye060.entity.MsgReadResult;
+import com.moko.support.mk03ye060.event.DeviceOnlineEvent;
+import com.moko.support.mk03ye060.event.MQTTMessageArrivedEvent;
+
+import org.eclipse.paho.client.mqttv3.MqttException;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.lang.reflect.Type;
+
+/**
+ * @author: jun.liu
+ * @date: 2025/10/20 12:05
+ * @des:
+ */
+public class ChannelDwellTimeActivity extends BaseActivity<ActivityChannelDwellTimeMk03ye060Binding> {
+    private MokoDevice mMokoDevice;
+    private MQTTConfig appMqttConfig;
+    private String mAppTopic;
+    public Handler mHandler;
+
+    @Override
+    protected ActivityChannelDwellTimeMk03ye060Binding getViewBinding() {
+        return ActivityChannelDwellTimeMk03ye060Binding.inflate(getLayoutInflater());
+    }
+
+    @Override
+    protected void onCreate() {
+        mMokoDevice = (MokoDevice) getIntent().getSerializableExtra(AppConstants.EXTRA_KEY_DEVICE);
+        String mqttConfigAppStr = SPUtiles.getStringValue(this, AppConstants.SP_KEY_MQTT_CONFIG_APP, "");
+        appMqttConfig = new Gson().fromJson(mqttConfigAppStr, MQTTConfig.class);
+        mAppTopic = TextUtils.isEmpty(appMqttConfig.topicPublish) ? mMokoDevice.topicSubscribe : appMqttConfig.topicPublish;
+        mHandler = new Handler(Looper.getMainLooper());
+        getChannelDwellTime();
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onMQTTMessageArrivedEvent(MQTTMessageArrivedEvent event) {
+        // 更新所有设备的网络状态
+        final String message = event.getMessage();
+        if (TextUtils.isEmpty(message)) return;
+        int msg_id;
+        try {
+            JsonObject object = new Gson().fromJson(message, JsonObject.class);
+            JsonElement element = object.get("msg_id");
+            msg_id = element.getAsInt();
+        } catch (Exception e) {
+            XLog.e(e);
+            return;
+        }
+        if (msg_id == MQTTConstants.READ_MSG_ID_CHANNEL_DWELL_TIME) {
+            Type type = new TypeToken<MsgReadResult<JsonObject>>() {
+            }.getType();
+            MsgReadResult<JsonObject> result = new Gson().fromJson(message, type);
+            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac)) return;
+            dismissLoadingProgressDialog();
+            mHandler.removeMessages(0);
+            int dwellTime = result.data.get("channel_scan_time").getAsInt();
+            mBind.etDwellTime.setText(String.valueOf(dwellTime));
+            mBind.etDwellTime.setSelection(mBind.etDwellTime.getText().length());
+        } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_CHANNEL_DWELL_TIME) {
+            Type type = new TypeToken<MsgConfigResult<?>>() {
+            }.getType();
+            MsgConfigResult<?> result = new Gson().fromJson(message, type);
+            if (!mMokoDevice.mac.equalsIgnoreCase(result.device_info.mac))
+                return;
+            dismissLoadingProgressDialog();
+            mHandler.removeMessages(0);
+            if (result.result_code == 0) {
+                ToastUtils.showToast(this, "Set up succeed");
+            } else {
+                ToastUtils.showToast(this, "Set up failed");
+            }
+        }
+    }
+
+    private void getChannelDwellTime() {
+        mHandler.postDelayed(() -> {
+            dismissLoadingProgressDialog();
+            finish();
+        }, 30 * 1000);
+        showLoadingProgressDialog();
+        int msgId = MQTTConstants.READ_MSG_ID_CHANNEL_DWELL_TIME;
+        String message = assembleReadCommon(msgId, mMokoDevice.mac);
+        try {
+            MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
+        } catch (MqttException e) {
+            XLog.e(e);
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onDeviceOnlineEvent(DeviceOnlineEvent event) {
+        super.offline(event, mMokoDevice.mac);
+    }
+
+    public void onBack(View view) {
+        finish();
+    }
+
+    public void onSave(View view) {
+        if (isWindowLocked()) return;
+        if (isValid()) {
+            mHandler.postDelayed(() -> {
+                dismissLoadingProgressDialog();
+                ToastUtils.showToast(this, "Set up failed");
+            }, 30 * 1000);
+            setChannelDwellTime();
+        } else {
+            ToastUtils.showToast(this, "param error");
+        }
+    }
+
+    private void setChannelDwellTime() {
+        showLoadingProgressDialog();
+        int time = Integer.parseInt(mBind.etDwellTime.getText().toString());
+        int msgId = MQTTConstants.CONFIG_MSG_ID_CHANNEL_DWELL_TIME;
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("channel_scan_time", time);
+        String message = assembleWriteCommonData(msgId, mMokoDevice.mac, jsonObject);
+        try {
+            MQTTSupport.getInstance().publish(mAppTopic, message, msgId, appMqttConfig.qos);
+        } catch (MqttException e) {
+            XLog.e(e);
+        }
+    }
+
+    private boolean isValid() {
+        if (TextUtils.isEmpty(mBind.etDwellTime.getText())) return false;
+        int time = Integer.parseInt(mBind.etDwellTime.getText().toString());
+        return time >= 100 && time <= 10000;
+    }
+}
