@@ -101,14 +101,15 @@
         android:layout_height="0dp"
         android:layout_weight="1.0" />
 
-    <TextView
+    <Button
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginLeft="53dp"
+        android:foreground="?selectableItemBackgroundBorderless"
+        android:textAllCaps="false"
         android:layout_marginRight="53dp"
         android:layout_marginBottom="50dp"
         android:background="@drawable/shape_corner_btn_bg"
-        android:clickable="true"
         android:gravity="center"
         android:onClick="onStartUpdate"
         android:text="Start Update"

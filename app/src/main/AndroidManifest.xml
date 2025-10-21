@@ -11,12 +11,13 @@
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
         android:label="MK-YE060"
-        android:theme="@style/LaunchActivityTheme"
+        android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
 
         <activity
             android:name="com.moko.mk03ye060.activity.GuideActivity"
             android:configChanges="orientation|keyboard|keyboardHidden|locale|layoutDirection"
+            android:theme="@style/AppThemeWhite"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

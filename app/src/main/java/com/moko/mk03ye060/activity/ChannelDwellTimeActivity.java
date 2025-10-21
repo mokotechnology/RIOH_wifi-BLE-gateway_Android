@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -100,7 +102,7 @@ public class ChannelDwellTimeActivity extends BaseActivity<ActivityChannelDwellT
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_CHANNEL_DWELL_TIME;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -126,7 +128,7 @@ public class ChannelDwellTimeActivity extends BaseActivity<ActivityChannelDwellT
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             setChannelDwellTime();
         } else {
             ToastUtils.showToast(this, "param error");

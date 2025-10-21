@@ -216,10 +216,6 @@
                     style="@style/channelCheckBox"
                     android:text="CH4" />
 
-                <CheckBox
-                    android:id="@+id/cbCh5"
-                    style="@style/channelCheckBox"
-                    android:text="CH5" />
             </LinearLayout>
 
             <LinearLayout
@@ -228,6 +224,11 @@
                 android:orientation="horizontal"
                 android:paddingStart="3dp"
                 android:paddingEnd="3dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh5"
+                    style="@style/channelCheckBox"
+                    android:text="CH5" />
 
                 <CheckBox
                     android:id="@+id/cbCh6"
@@ -244,15 +245,6 @@
                     style="@style/channelCheckBox"
                     android:text="CH8" />
 
-                <CheckBox
-                    android:id="@+id/cbCh9"
-                    style="@style/channelCheckBox"
-                    android:text="CH9" />
-
-                <CheckBox
-                    android:id="@+id/cbCh10"
-                    style="@style/channelCheckBox"
-                    android:text="CH10" />
             </LinearLayout>
 
             <LinearLayout
@@ -264,6 +256,16 @@
                 android:paddingEnd="3dp">
 
                 <CheckBox
+                    android:id="@+id/cbCh9"
+                    style="@style/channelCheckBox"
+                    android:text="CH9" />
+
+                <CheckBox
+                    android:id="@+id/cbCh10"
+                    style="@style/channelCheckBox"
+                    android:text="CH10" />
+
+                <CheckBox
                     android:id="@+id/cbCh11"
                     style="@style/channelCheckBox"
                     android:text="CH11" />
@@ -272,6 +274,17 @@
                     android:id="@+id/cbCh12"
                     style="@style/channelCheckBox"
                     android:text="CH12" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="3dp">
 
                 <CheckBox
                     android:id="@+id/cbCh13"
@@ -285,7 +298,12 @@
 
                 <View
                     android:layout_width="0px"
-                    android:layout_height="wrap_content"
+                    android:layout_height="1px"
+                    android:layout_weight="1" />
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="1px"
                     android:layout_weight="1" />
             </LinearLayout>
 
@@ -327,10 +345,6 @@
                     style="@style/channelCheckBox"
                     android:text="CH48" />
 
-                <CheckBox
-                    android:id="@+id/cbCh52"
-                    style="@style/channelCheckBox"
-                    android:text="CH52" />
             </LinearLayout>
 
             <LinearLayout
@@ -340,6 +354,11 @@
                 android:paddingStart="3dp"
                 android:paddingEnd="3dp"
                 android:paddingBottom="5dp">
+
+                <CheckBox
+                    android:id="@+id/cbCh52"
+                    style="@style/channelCheckBox"
+                    android:text="CH52" />
 
                 <CheckBox
                     android:id="@+id/cbCh56"
@@ -356,15 +375,6 @@
                     style="@style/channelCheckBox"
                     android:text="CH64" />
 
-                <CheckBox
-                    android:id="@+id/cbCh100"
-                    style="@style/channelCheckBox"
-                    android:text="CH100" />
-
-                <CheckBox
-                    android:id="@+id/cbCh104"
-                    style="@style/channelCheckBox"
-                    android:text="CH104" />
             </LinearLayout>
 
             <LinearLayout
@@ -376,6 +386,16 @@
                 android:paddingBottom="5dp">
 
                 <CheckBox
+                    android:id="@+id/cbCh100"
+                    style="@style/channelCheckBox"
+                    android:text="CH100" />
+
+                <CheckBox
+                    android:id="@+id/cbCh104"
+                    style="@style/channelCheckBox"
+                    android:text="CH104" />
+
+                <CheckBox
                     android:id="@+id/cbCh108"
                     style="@style/channelCheckBox"
                     android:text="CH108" />
@@ -384,6 +404,16 @@
                     android:id="@+id/cbCh112"
                     style="@style/channelCheckBox"
                     android:text="CH112" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
 
                 <CheckBox
                     android:id="@+id/cbCh116"
@@ -399,6 +429,12 @@
                     android:id="@+id/cbCh124"
                     style="@style/channelCheckBox"
                     android:text="CH124" />
+
+                <CheckBox
+                    android:id="@+id/cbCh128"
+                    style="@style/channelCheckBox"
+                    android:text="CH128" />
+
             </LinearLayout>
 
             <LinearLayout
@@ -408,11 +444,6 @@
                 android:paddingStart="3dp"
                 android:paddingEnd="3dp"
                 android:paddingBottom="5dp">
-
-                <CheckBox
-                    android:id="@+id/cbCh128"
-                    style="@style/channelCheckBox"
-                    android:text="CH128" />
 
                 <CheckBox
                     android:id="@+id/cbCh132"
@@ -463,10 +494,36 @@
                     style="@style/channelCheckBox"
                     android:text="CH161" />
 
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="3dp"
+                android:paddingEnd="3dp"
+                android:paddingBottom="5dp">
+
                 <CheckBox
                     android:id="@+id/cbCh165"
                     style="@style/channelCheckBox"
                     android:text="CH165" />
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="1px"
+                    android:layout_weight="1" />
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="1px"
+                    android:layout_weight="1" />
+
+                <View
+                    android:layout_width="0px"
+                    android:layout_height="1px"
+                    android:layout_weight="1" />
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

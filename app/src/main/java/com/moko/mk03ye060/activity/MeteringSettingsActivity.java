@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -332,7 +334,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_LOAD_CHANGE_ENABLE;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -383,7 +385,7 @@ public class MeteringSettingsActivity extends BaseActivity<ActivityMeteringSetti
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 finish();
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
         }
         JsonObject jsonObject = new JsonObject();

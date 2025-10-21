@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.set;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
@@ -245,7 +247,7 @@ public class DeviceSettingActivity extends BaseActivity<ActivityDeviceSettingMk0
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             rebootDevice();
         });
@@ -278,7 +280,7 @@ public class DeviceSettingActivity extends BaseActivity<ActivityDeviceSettingMk0
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             resetDevice();
         });

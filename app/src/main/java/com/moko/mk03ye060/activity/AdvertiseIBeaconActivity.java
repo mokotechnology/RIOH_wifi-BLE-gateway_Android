@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.os.Handler;
 import android.os.Looper;
@@ -114,7 +116,7 @@ public class AdvertiseIBeaconActivity extends BaseActivity<ActivityAdvertiseIbea
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         int msgId = MQTTConstants.READ_MSG_ID_BEACON_PARAMS;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
         try {
@@ -373,7 +375,7 @@ public class AdvertiseIBeaconActivity extends BaseActivity<ActivityAdvertiseIbea
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Setup failed!");
-        }, 30 * 1000);
+        }, TIME_OUT);
         int msgId = MQTTConstants.CONFIG_MSG_ID_BEACON_PARAMS;
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("switch_value", mBind.cbIBeacon.isChecked() ? 1 : 0);

@@ -62,6 +62,7 @@ public class BleWifiScanFilterActivity extends BaseActivity<ActivityBleWifiScanF
         orderTasks.add(OrderTaskAssembler.getWifiFilterChannelDwellTime());
         orderTasks.add(OrderTaskAssembler.getWifiFilterChannel());
         MokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[0]));
+        mBind.sbRssiFilter.setOnSeekBarChangeListener(this);
     }
 
     @Subscribe(threadMode = ThreadMode.POSTING, priority = 100)
@@ -246,6 +247,7 @@ public class BleWifiScanFilterActivity extends BaseActivity<ActivityBleWifiScanF
         if (isWindowLocked() || isParaError()) return;
         int rssi = mBind.sbRssiFilter.getProgress() - 100;
         showLoadingProgressDialog();
+        mSavedParamsError = false;
         List<OrderTask> orderTasks = new ArrayList<>(5);
         if (TextUtils.isEmpty(mBind.etSsidName.getText())) {
             orderTasks.add(OrderTaskAssembler.setWifiFilterSSid(null));

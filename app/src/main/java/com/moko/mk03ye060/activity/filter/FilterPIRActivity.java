@@ -33,6 +33,8 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 public class FilterPIRActivity extends BaseActivity<ActivityFilterPirMk03ye060Binding> {
     private MokoDevice mMokoDevice;
     private MQTTConfig appMqttConfig;
@@ -122,7 +124,7 @@ public class FilterPIRActivity extends BaseActivity<ActivityFilterPirMk03ye060Bi
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_FILTER_PIR;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -143,7 +145,7 @@ public class FilterPIRActivity extends BaseActivity<ActivityFilterPirMk03ye060Bi
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             saveParams();
         }

@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.set;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Handler;
@@ -80,7 +82,7 @@ public class SystemTimeActivity extends BaseActivity<ActivitySystemTimeMk03ye060
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         getSystemTime();
     }
@@ -127,9 +129,9 @@ public class SystemTimeActivity extends BaseActivity<ActivitySystemTimeMk03ye060
                 mSyncTimeHandler.removeMessages(0);
             mSyncTimeHandler.postDelayed(() -> {
                 showLoadingProgressDialog();
-                mHandler.postDelayed(this::dismissLoadingProgressDialog, 30 * 1000);
+                mHandler.postDelayed(this::dismissLoadingProgressDialog, TIME_OUT);
                 getSystemTime();
-            }, 30 * 1000);
+            }, TIME_OUT);
         } else if (msg_id == MQTTConstants.CONFIG_MSG_ID_SYSTEM_TIME) {
             Type type = new TypeToken<MsgConfigResult<?>>() {
             }.getType();
@@ -144,7 +146,7 @@ public class SystemTimeActivity extends BaseActivity<ActivitySystemTimeMk03ye060
                 mHandler.postDelayed(() -> {
                     dismissLoadingProgressDialog();
                     finish();
-                }, 30 * 1000);
+                }, TIME_OUT);
                 getSystemTime();
             } else {
                 ToastUtils.showToast(this, "Set up failed");
@@ -200,7 +202,7 @@ public class SystemTimeActivity extends BaseActivity<ActivitySystemTimeMk03ye060
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         setSystemTime();
     }
@@ -219,7 +221,7 @@ public class SystemTimeActivity extends BaseActivity<ActivitySystemTimeMk03ye060
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             setSystemTime();
         });

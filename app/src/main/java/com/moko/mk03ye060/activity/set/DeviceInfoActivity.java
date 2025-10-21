@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.set;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -96,7 +98,7 @@ public class DeviceInfoActivity extends BaseActivity<ActivityDeviceInfoMk03ye060
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_DEVICE_INFO;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);

@@ -201,17 +201,19 @@
                 tools:text="233.5" />
         </LinearLayout>
 
-        <TextView
+        <Button
             android:id="@+id/tvReset"
             android:layout_width="wrap_content"
             android:layout_height="50dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="80dp"
             android:background="@drawable/shape_radius_blue_btn_bg"
+            android:foreground="?selectableItemBackgroundBorderless"
             android:gravity="center"
             android:paddingStart="30dp"
             android:paddingEnd="30dp"
             android:text="Reset energy data"
+            android:textAllCaps="false"
             android:textColor="@color/white_ffffff"
             android:textSize="15sp" />
     </LinearLayout>

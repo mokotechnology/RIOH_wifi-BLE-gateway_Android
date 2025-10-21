@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.set;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputFilter;
@@ -161,7 +163,7 @@ public class OTAActivity extends BaseActivity<ActivityOtaMk03ye060Binding> {
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         getDeviceStatus();
     }

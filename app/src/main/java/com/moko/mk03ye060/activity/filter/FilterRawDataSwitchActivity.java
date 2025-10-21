@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.filter;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
@@ -55,7 +57,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         getFilterRawDataSwitch();
     }
@@ -144,7 +146,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         setBXPDevice();
     }
@@ -154,7 +156,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         setBXPAcc();
     }
@@ -164,7 +166,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         setBXPTH();
     }
@@ -209,90 +211,44 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
     }
 
     public void onFilterByIBeacon(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterIBeaconActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterIBeaconActivity.class);
     }
 
     public void onFilterByUid(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterUIDActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterUIDActivity.class);
     }
 
     public void onFilterByUrl(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterUrlActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterUrlActivity.class);
     }
 
     public void onFilterByTlm(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterTLMActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterTLMActivity.class);
     }
 
     public void onFilterByBXPButton(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterBXPButtonActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterBXPButtonActivity.class);
     }
 
     public void onFilterByBXPTag(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterBXPTagActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterBXPTagActivity.class);
     }
 
     public void onFilterByPIRPresence(View view) {
-        if (isWindowLocked()) return;
-        if (!MQTTSupport.getInstance().isConnected()) {
-            ToastUtils.showToast(this, R.string.network_error);
-            return;
-        }
-        Intent i = new Intent(this, FilterPIRActivity.class);
-        i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
-        startFilterDetail.launch(i);
+        launch(FilterPIRActivity.class);
     }
 
-
     public void onFilterByOther(View view) {
+        launch(FilterOtherActivity.class);
+    }
+
+    private void launch(Class<?> clazz) {
         if (isWindowLocked()) return;
         if (!MQTTSupport.getInstance().isConnected()) {
             ToastUtils.showToast(this, R.string.network_error);
             return;
         }
-        Intent i = new Intent(this, FilterOtherActivity.class);
+        Intent i = new Intent(this, clazz);
         i.putExtra(AppConstants.EXTRA_KEY_DEVICE, mMokoDevice);
         startFilterDetail.launch(i);
     }
@@ -302,7 +258,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity<ActivityFilterRawD
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         getFilterRawDataSwitch();
     });
 }

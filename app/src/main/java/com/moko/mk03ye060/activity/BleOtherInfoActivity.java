@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
@@ -266,7 +268,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(BleOtherInfoActivity.this, "Setup failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             disconnectDevice();
         });
@@ -294,7 +296,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Setup failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             changeNotifyEnable(bleOtherChar);
         }
@@ -302,7 +304,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Setup failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             readCharValue(bleOtherChar);
         }
@@ -317,7 +319,7 @@ public class BleOtherInfoActivity extends BaseActivity<ActivityOtherInfoMk03ye06
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Setup failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             openWriteCharValueDialog(bleOtherChar, payload);
         });

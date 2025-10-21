@@ -32,14 +32,13 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_alignParentRight="true"
-            android:clickable="true"
             android:onClick="onSave"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:src="@drawable/ic_save" />
     </RelativeLayout>
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/grey_f2f2f2">
@@ -56,6 +55,7 @@
                 android:layout_height="50dp"
                 android:button="@null"
                 android:checked="false"
+                android:background="@color/white_ffffff"
                 android:drawableRight="@drawable/selector_cb_btn"
                 android:paddingLeft="12dp"
                 android:paddingRight="12dp"
@@ -63,14 +63,14 @@
                 android:textColor="@color/black_333333"
                 android:textSize="15sp" />
 
-            <View style="@style/divider_line" />
-
             <CheckBox
                 android:id="@+id/cb_reverse_filter"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:button="@null"
                 android:checked="false"
+                android:layout_marginTop="1dp"
+                android:background="@color/white_ffffff"
                 android:drawableRight="@drawable/selector_cb_btn"
                 android:paddingLeft="12dp"
                 android:paddingRight="12dp"
@@ -78,12 +78,12 @@
                 android:textColor="@color/black_333333"
                 android:textSize="15sp" />
 
-            <View style="@style/divider_line" />
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:focusable="true"
+                android:layout_marginTop="1dp"
+                android:background="@color/white_ffffff"
                 android:focusableInTouchMode="true"
                 android:padding="10dp">
 
@@ -134,5 +134,5 @@
                     app:layout_constraintTop_toBottomOf="@id/iv_dav_name_add" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

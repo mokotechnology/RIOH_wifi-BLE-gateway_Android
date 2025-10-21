@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.view.View;
 
 import com.elvishew.xlog.XLog;
 import com.google.gson.Gson;
@@ -20,20 +21,27 @@ import com.moko.support.mk03ye060.event.DeviceOnlineEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 import androidx.viewbinding.ViewBinding;
 
-public abstract class BaseActivity<VM extends ViewBinding> extends FragmentActivity {
+public abstract class BaseActivity<VM extends ViewBinding> extends AppCompatActivity {
     protected VM mBind;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isDarkStatusBar())
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         mBind = getViewBinding();
         setContentView(mBind.getRoot());
         if (registerEvent()) EventBus.getDefault().register(this);
         onCreate();
+    }
+
+    protected boolean isDarkStatusBar() {
+        return false;
     }
 
     protected void onCreate() {

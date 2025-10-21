@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.filter;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
@@ -126,7 +128,7 @@ public class FilterBXPButtonActivity extends BaseActivity<ActivityFilterBxpButto
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             FilterBXPButtonActivity.this.finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_FILTER_BXP_BUTTON;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -146,7 +148,7 @@ public class FilterBXPButtonActivity extends BaseActivity<ActivityFilterBxpButto
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Set up failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         setFilterBXPButton();
     }

@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Handler;
@@ -158,7 +160,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Setup failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             getBXPButtonStatus();
         } else if (msg_id == MQTTConstants.NOTIFY_MSG_ID_BLE_BXP_BUTTON_DISCONNECTED
@@ -186,8 +188,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onDeviceOnlineEvent(DeviceOnlineEvent event) {
         String mac = event.getMac();
-        if (!mMokoDevice.mac.equals(mac))
-            return;
+        if (!mMokoDevice.mac.equals(mac)) return;
         boolean online = event.isOnline();
         if (!online) {
             ToastUtils.showToast(this, "device is off-line");
@@ -222,7 +223,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Setup failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         getBXPButtonStatus();
     }
@@ -232,7 +233,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             ToastUtils.showToast(this, "Setup failed");
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         dismissAlarmStatus();
     }
@@ -249,7 +250,7 @@ public class BXPButtonInfoActivity extends BaseActivity<ActivityBxpButtonInfoMk0
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(BXPButtonInfoActivity.this, "Setup failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             disconnectDevice();
         });

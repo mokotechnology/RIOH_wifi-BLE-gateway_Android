@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.filter;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.os.Handler;
 import android.os.Looper;
@@ -134,7 +136,7 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = isWifi ? MQTTConstants.READ_MSG_ID_WIFI_FILTER_MAC : MQTTConstants.READ_MSG_ID_FILTER_MAC_ADDRESS;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -151,7 +153,7 @@ public class FilterMacAddressActivity extends BaseActivity<ActivityFilterMacMk03
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             saveParams();
         }

@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.filter;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.os.Handler;
 import android.os.Looper;
@@ -113,7 +115,7 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
                 int index = 0;
                 for (JsonElement jsonElement : ruleList) {
                     filterOther.add(jsonElement.getAsJsonObject());
-                    View v = LayoutInflater.from(FilterOtherActivity.this).inflate(R.layout.item_other_filter_remote, mBind.llFilterCondition, false);
+                    View v = LayoutInflater.from(this).inflate(R.layout.item_other_filter_mkye060, mBind.llFilterCondition, false);
                     TextView tvCondition = v.findViewById(R.id.tv_condition);
                     EditText etDataType = v.findViewById(R.id.et_data_type);
                     EditText etMin = v.findViewById(R.id.et_min);
@@ -170,7 +172,7 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_FILTER_OTHER;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -188,7 +190,7 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             saveParams();
         }
@@ -203,7 +205,7 @@ public class FilterOtherActivity extends BaseActivity<ActivityFilterOtherMk03ye0
             ToastUtils.showToast(this, "You can set up to 3 filters!");
             return;
         }
-        View v = LayoutInflater.from(this).inflate(R.layout.item_other_filter_remote, mBind.llFilterCondition, false);
+        View v = LayoutInflater.from(this).inflate(R.layout.item_other_filter_mkye060, mBind.llFilterCondition, false);
         TextView tvCondition = v.findViewById(R.id.tv_condition);
         if (count == 0) {
             tvCondition.setText("Condition A");

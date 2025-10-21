@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Handler;
@@ -103,7 +105,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         setFilterLogic();
     }
 
@@ -115,7 +117,7 @@ public class WifiScanFilterActivity extends BaseActivity<ActivityWifiScanFilterB
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = MQTTConstants.READ_MSG_ID_WIFI_LOGIC;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);

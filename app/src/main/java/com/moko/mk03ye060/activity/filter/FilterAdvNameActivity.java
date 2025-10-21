@@ -1,5 +1,7 @@
 package com.moko.mk03ye060.activity.filter;
 
+import static com.moko.mk03ye060.AppConstants.TIME_OUT;
+
 import android.annotation.SuppressLint;
 import android.os.Handler;
 import android.os.Looper;
@@ -47,7 +49,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
     private String mAppTopic;
 
     public Handler mHandler;
-    private List<String> filterAdvName;
+    private List<String> filterAdvName = new ArrayList<>();
     private InputFilter filter;
     private boolean isWifi;
 
@@ -105,7 +107,6 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
             mBind.cbReverseFilter.setChecked(result.data.get("reverse").getAsInt() == 1);
             JsonArray macList = result.data.getAsJsonArray(isWifi ? "SSID" : "name");
             int number = macList.size();
-            filterAdvName = new ArrayList<>();
             if (number != 0) {
                 int index = 1;
                 for (JsonElement jsonElement : macList) {
@@ -150,7 +151,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
         mHandler.postDelayed(() -> {
             dismissLoadingProgressDialog();
             finish();
-        }, 30 * 1000);
+        }, TIME_OUT);
         showLoadingProgressDialog();
         int msgId = isWifi ? MQTTConstants.READ_MSG_ID_WIFI_SSID : MQTTConstants.READ_MSG_ID_FILTER_ADV_NAME;
         String message = assembleReadCommon(msgId, mMokoDevice.mac);
@@ -167,7 +168,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
             mHandler.postDelayed(() -> {
                 dismissLoadingProgressDialog();
                 ToastUtils.showToast(this, "Set up failed");
-            }, 30 * 1000);
+            }, TIME_OUT);
             showLoadingProgressDialog();
             saveParams();
         }
@@ -185,6 +186,7 @@ public class FilterAdvNameActivity extends BaseActivity<ActivityFilterAdvNameMk0
         TextView title = v.findViewById(R.id.tv_adv_name_title);
         title.setText(String.format(isWifi ? "Name%d" : "ADV Name%d", count + 1));
         EditText etAdvName = v.findViewById(R.id.et_adv_name);
+        if (isWifi) etAdvName.setHint("1-32 Characters");
         etAdvName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(isWifi ? 32 : 20), filter});
         mBind.llDavName.addView(v);
     }

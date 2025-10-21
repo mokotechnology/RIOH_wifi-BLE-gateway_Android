@@ -126,15 +126,17 @@
             android:textColor="@color/black_333333"
             android:textSize="15sp" />
 
-        <TextView
+        <Button
             android:id="@+id/tvFilterPhy"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
             android:background="@drawable/shape_radius_blue_btn_bg"
             android:gravity="center_vertical"
+            android:foreground="?selectableItemBackgroundBorderless"
             android:minWidth="115dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
+            android:textAllCaps="false"
             android:textColor="@color/white_ffffff"
             android:textSize="14sp"
             tools:text="1M PHY(V4.2)" />
@@ -203,18 +205,21 @@
             app:layout_constraintRight_toLeftOf="@id/tv_filter_relationship"
             app:layout_constraintTop_toTopOf="@id/tv_filter_relationship" />
 
-        <TextView
+        <Button
             android:id="@+id/tv_filter_relationship"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:background="@drawable/shape_radius_blue_btn_bg"
             android:gravity="center"
             android:minWidth="150dp"
             android:onClick="onFilterRelationship"
-            android:padding="10dp"
-            android:text="@string/filter_adv_name_raw_data"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:foreground="?selectableItemBackgroundBorderless"
+            tools:text="@string/filter_adv_name_raw_data"
+            android:textAllCaps="false"
             android:textColor="@color/white_ffffff"
-            android:textSize="15sp"
+            android:textSize="14sp"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -248,7 +253,7 @@
         android:textColor="@color/black_333333"
         android:textSize="15sp" />
 
-    <Button
+    <TextView
         android:id="@+id/btnBleScanDuration"
         android:layout_width="match_parent"
         android:layout_height="50dp"
