@@ -37,7 +37,7 @@ dependencyResolutionManagement {
         maven { url "https://jitpack.io" }
     }
 }
-rootProject.name = "MK100_plus_03_YE060_Android"
+rootProject.name = "MK110_plus_03_YE060_Android"
 if (!isLibrary.toBoolean()) {
     include ':app'
     include ':mokosupport'
