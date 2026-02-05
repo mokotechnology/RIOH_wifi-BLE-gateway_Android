@@ -56,7 +56,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
     private String mAppTopic;
     private ScanDeviceAdapter mAdapter;
     private WifiFilterUploadAdapter wifiAdapter;
-    private final List<String> mScanDevices = new ArrayList<>();
+    private final List<String> mScanDevices = new LinkedList<>();
     private Handler mHandler;
     private BXPButtonInfo mConnectedBXPButtonInfo;
     private final List<WifiFilterUploadBean.WifiData> wifiData = new LinkedList<>();
@@ -72,6 +72,7 @@ public class DeviceDetailActivity extends BaseActivity<ActivityDetailMk03ye060Bi
 
         mBind.tvDeviceName.setText(mMokoDevice.name);
         mBind.tvWifiFilterUpload.setOnClickListener(v -> startActivity(WifiScanFilterActivity.class));
+        mBind.tvScanDeviceTotal.setText("Total 0 pieces of data");
     }
 
     @Override

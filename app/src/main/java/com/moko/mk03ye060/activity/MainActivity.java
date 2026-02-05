@@ -465,6 +465,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
             }
         }
     }
+    private int counterTimer = 0;
 
     private void updateDeviceNetworkStatus(MQTTMessageArrivedEvent event) {
         if (devices.isEmpty()) return;
@@ -517,7 +518,7 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
                     EventBus.getDefault().post(new DeviceOnlineEvent(mac, false));
                 });
                 offline.what = device.id;
-                mHandler.sendMessageDelayed(offline, 62 * 1000);
+                mHandler.sendMessageDelayed(offline, 300 * 1000);
                 adapter.replaceData(devices);
                 break;
             }
@@ -552,9 +553,9 @@ public class MainActivity extends BaseActivity<ActivityMainBinding> implements B
     }
 
     // 记录上次收到信息的时间,屏蔽无效事件
-    protected long mLastMessageTime = 0;
+    private long mLastMessageTime = 0;
 
-    public boolean isDurationVoid() {
+    private boolean isDurationVoid() {
         long current = SystemClock.elapsedRealtime();
         if (current - mLastMessageTime > 600) {
             mLastMessageTime = current;

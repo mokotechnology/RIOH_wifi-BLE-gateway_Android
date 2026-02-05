@@ -13,7 +13,7 @@ public class WifiFilterUploadBean {
 
     public static class WifiData {
         public String ssid;
-        public String bssid;
+        public String wifi_mac;
         public int rssi;
         public int channel;
     }

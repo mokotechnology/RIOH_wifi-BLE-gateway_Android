@@ -131,7 +131,7 @@ public class ChannelDwellTimeActivity extends BaseActivity<ActivityChannelDwellT
             }, TIME_OUT);
             setChannelDwellTime();
         } else {
-            ToastUtils.showToast(this, "param error");
+            ToastUtils.showToast(this, "para error");
         }
     }
 

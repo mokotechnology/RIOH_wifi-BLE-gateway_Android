@@ -17,6 +17,6 @@ public class WifiFilterUploadAdapter extends BaseQuickAdapter<WifiFilterUploadBe
 
     @Override
     protected void convert(BaseViewHolder helper, WifiFilterUploadBean.WifiData item) {
-        helper.setText(R.id.tvContent, "SSID : " + item.ssid + ", BSSID : " + item.bssid + ", RSSI : " + item.rssi + ", channel : " + item.channel);
+        helper.setText(R.id.tvContent, "SSID : " + item.ssid + ", Wifi_Mac : " + item.wifi_mac + ", RSSI : " + item.rssi + ", channel : " + item.channel);
     }
 }

@@ -244,7 +244,11 @@ public class BleWifiScanFilterActivity extends BaseActivity<ActivityBleWifiScanF
     }
 
     public void onSave(View view) {
-        if (isWindowLocked() || isParaError()) return;
+        if (isWindowLocked()) return;
+        if (isParaError()) {
+            ToastUtils.showToast(this, "para error");
+            return;
+        }
         int rssi = mBind.sbRssiFilter.getProgress() - 100;
         showLoadingProgressDialog();
         mSavedParamsError = false;

@@ -155,7 +155,6 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
                                     int duration = MokoUtils.toInt(Arrays.copyOfRange(value, 4, value.length));
                                     mBind.etScanDuration.setText(String.valueOf(duration));
                                     break;
-
                             }
                         }
                     }
@@ -166,7 +165,10 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
 
     public void onSave(View view) {
         if (isWindowLocked()) return;
-        if (isParaError()) return;
+        if (isParaError()) {
+            ToastUtils.showToast(this, "Para Error");
+            return;
+        }
         int rssi = mBind.sbRssiFilter.getProgress() - 127;
         showLoadingProgressDialog();
         List<OrderTask> orderTasks = new ArrayList<>(5);
@@ -186,7 +188,6 @@ public class ScannerFilterActivity extends BaseActivity<ActivityScannerFilterMk0
         int length = filerMacStr.length();
         if (!TextUtils.isEmpty(filerMacStr)) {
             if (length % 2 != 0) {
-                ToastUtils.showToast(this, "Para Error");
                 return true;
             }
             filterMacAddress.clear();
